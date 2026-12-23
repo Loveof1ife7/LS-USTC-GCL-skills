@@ -1,0 +1,172 @@
+\documentclass[journal]{vgtc}                     % final (journal style)
+%\documentclass[journal,hideappendix]{vgtc}        % final (journal style) without appendices
+%\documentclass[review,journal]{vgtc}              % review (journal style)
+%\documentclass[review,journal,hideappendix]{vgtc} % review (journal style)
+%\documentclass[widereview]{vgtc}                  % wide-spaced review
+%\documentclass[preprint,journal]{vgtc}            % preprint (journal style)
+
+
+%% Uncomment one of the lines above depending on where your paper is
+%% in the conference process. ``review'' and ``widereview'' are for review
+%% submission, ``preprint'' is for pre-publication in an open access repository,
+%% and the final version doesn't use a specific qualifier.
+
+%% If you are submitting a paper to a conference for review with a double
+%% blind reviewing process, please use one of the ``review'' options and replace the value ``0'' below with your
+%% OnlineID. Otherwise, you may safely leave it at ``0''.
+\onlineid{1169}
+
+%% In preprint mode you may define your own headline. If not, the default IEEE copyright message will appear in preprint mode.
+%\preprinttext{To appear in IEEE Transactions on Visualization and Computer Graphics.}
+
+%% In preprint mode, this adds a link to the version of the paper on IEEEXplore
+%% Uncomment this line when you produce a preprint version of the article 
+%% after the article receives a DOI for the paper from IEEE
+%\ieeedoi{xx.xxxx/TVCG.201x.xxxxxxx}
+
+%% declare the category of your paper, only shown in review mode
+\vgtccategory{Analytics \& Decisions}
+
+%% please declare the paper type of your paper to help reviewers, only shown in review mode
+%% choices:
+%% * algorithm/technique
+%% * application/design study
+%% * evaluation
+%% * system
+%% * theory/model
+%\vgtcpapertype{Analytics \& Decisions}
+
+%% Paper title.
+\title{HiLSVA: Design and Evaluation of a Human-in-the-Loop \\ Agentic System for Scientific Visualization}
+
+%% Author ORCID IDs should be specified using \authororcid like below inside
+%% of the \author command. ORCID IDs can be registered at https://orcid.org/.
+%% Include only the 16-digit dashed ID.
+\author{%
+  \authororcid{Kuangshi Ai}{0009-0005-7171-6529},
+  \authororcid{Patrick Phuoc Do}{0009-0001-8966-6823}, and 
+  \authororcid{Chaoli Wang}{0000-0002-0859-3619}
+}
+
+\authorfooter{
+  %% insert punctuation at end of each item
+  \item The authors are with %the University of Notre Dame. 
+the Department of Computer Science and Engineering, University of Notre Dame, Notre Dame, IN 46556, USA.\\
+E-mail: \{kai, mdo23, chaoli.wang\}@nd.edu.
+}
+
+%% Abstract section.
+\abstract{%
+Large language model (LLM) agents enable natural language interaction for scientific visualization (SciVis). Still, prior systems have essentially prioritized autonomy over human analytical control, thereby limiting transparency and \hot{human oversight}. We present HiLSVA, a human-in-the-loop agentic system that supports mixed-initiative SciVis workflows. HiLSVA integrates a plan-first multi-agent architecture with explicit human oversight, stepwise provenance tracking, and learn-at-test-time adaptation from user feedback. The system supports fluid handoff between humans and agents through both natural language and direct manipulation of visualizations, while sandboxed execution ensures safe, reproducible workflows. In doing so, HiLSVA reframes agentic SciVis as a collaborative process that augments, rather than replaces, human analytical reasoning. We evaluate HiLSVA through representative case studies and a controlled user study with twelve participants of varying expertise across multiple autonomy settings. Results show that mixed-initiative interaction improves task completion, \hot{user control}, and workflow transparency across different levels of user expertise, while revealing a tradeoff between execution efficiency and human oversight. These findings highlight the importance of human-centered design in agentic SciVis and guide the development of future collaborative visualization systems. \hot{We encourage readers to explore our demo video, case studies, and source code at \url{https://hilsva.github.io/}.}
+}
+
+%% Keywords that describe your work. Will show as 'Index Terms' in journal
+%% please capitalize first letter and insert punctuation after last keyword
+\keywords{Scientific visualization, LLM agents, human–agent collaboration, human-centered computing}
+
+%% A teaser figure can be included as follows
+% \teaser{
+%   \centering
+%   %\includegraphics[width=\linewidth]{figs/dummy.pdf}
+%   \caption{[teaser here]}
+%   \label{fig:teaser}
+% }
+
+%% Uncomment below to disable the manuscript note
+%\renewcommand{\manuscriptnotetxt}{}
+
+%% Copyright space is enabled by default as required by guidelines.
+%% It is disabled by the 'review' option or via the following command:
+%\nocopyrightspace
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%% LOAD PACKAGES %%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+ %% Tell graphicx where to find files for figures when calling \includegraphics.
+%% Note that due to the \DeclareGraphicsExtensions{} call it is no longer necessary
+%% to provide the the path and extension of a graphics file:
+%% \includegraphics{diamondrule} is completely sufficient.
+\graphicspath{{figs/}{figures/}{pictures/}{images/}{./}} % where to search for the images
+
+%% Only used in the template examples. You can remove these lines.
+\usepackage{tabu}                      % only used for the table example
+\usepackage{booktabs}                  % only used for the table example
+\usepackage{lipsum}                    % used to generate placeholder text
+\usepackage{mwe}                       % used to generate placeholder figures
+
+%% We encourage the use of mathptmx for consistent usage of times font
+%% throughout the proceedings. However, if you encounter conflicts
+%% with other math-related packages, you may want to disable it.
+\usepackage{mathptmx}                  % use matching math font
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm}
+\usepackage{comment}
+\usepackage{adjustbox}
+\usepackage{makecell}
+\usepackage{booktabs}
+\usepackage{pifont}
+\usepackage{graphicx}
+\usepackage{multirow}
+
+\newenvironment{myitemize}{
+\begin{itemize}
+ \setlength{\itemsep}{1pt}
+ \setlength{\parskip}{0pt}
+ \setlength{\parsep}{0pt}}{\end{itemize}
+}
+
+%\newcommand{\hot}[1]{{\color{red} #1}}
+\newcommand{\hot}[1]{#1}
+\newcommand{\pin}[1]{{\color{blue} #1}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%% START OF THE PAPER %%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% The ``\maketitle'' command must be the first command after the
+%% ``\begin{document}'' command. It prepares and prints the title block.
+%% the only exception to this rule is the \firstsection command
+\firstsection{Introduction}
+\maketitle
+\input{src/intro}
+	
+\vspace{-0.075in}
+\input{src/related}
+
+\vspace{-0.075in}
+\input{src/method}
+	
+\vspace{-0.075in}
+\input{src/results}
+
+\vspace{-0.075in}
+\input{src/limitations}
+
+\vspace{-0.075in}
+\input{src/conclusion}
+
+% if specified like this the section will be committed in review mode
+\vspace{-0.075in}
+\acknowledgments{This research was supported in part by the U.S.\ National Science Foundation through grants IIS-2101696, OAC-2104158, IIS-2401144, and IIS-2550610, and the U.S.\ Department of Energy through grant DE-SC0023145. The authors thank the anonymous reviewers for their insightful comments.}
+
+\vspace{-0.075in}
+%\bibliographystyle{abbrv-doi-hyperref}
+\bibliographystyle{abbrv-doi-hyperref-narrow}
+%\bibliographystyle{abbrv-doi}
+%\bibliographystyle{abbrv-doi-narrow}
+%\bibliography{refs}
+\bibliography{refs-abbv}
+
+\appendix % You can use the `hideappendix` class option to skip everything after \appendix
+\crefalias{section}{appendix} % this is to make sure that cleverref switches to referring to Appx. X from here on
+
+%\vspace{-0.05in}
+\input{src/appendix}
+
+\end{document}
+

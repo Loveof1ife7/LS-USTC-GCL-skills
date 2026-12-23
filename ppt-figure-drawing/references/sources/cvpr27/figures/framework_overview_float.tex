@@ -1,0 +1,15 @@
+\begin{figure*}[t]
+    \centering
+    % Previous editable source: assets/Q3_ice_blue_fusion_v19.pptx.
+    % Updated source: assets/Q3_ice_blue_fusion_v20.pptx; assets/figure2-cleanup-20261113/.
+    \includegraphics[width=\textwidth]{figures/Q3_ice_blue_fusion_v20.pdf}
+    \caption{\textbf{Overview of our framework.}
+    (a) \textbf{VLTFDataset construction.}
+    The Intent Planner and Intent Editor formulate observation intents from volume evidence.
+    The TF Search Agent iteratively proposes and renders TFs until the TF Reviewer approves the result, producing volume--intent--TF training triplets.
+    (b) \textbf{VLTF generation model.}
+    Spatial, histogram, and language tokens provide global context, while Histogram--Coefficient Alignment supplies each coefficient with local histogram statistics over its B-spline basis support.
+    Conditional diffusion jointly generates coefficients that decode into a continuous opacity TF.
+    Training uses coefficient and curve losses.}
+    \label{fig:method_overview}
+\end{figure*}

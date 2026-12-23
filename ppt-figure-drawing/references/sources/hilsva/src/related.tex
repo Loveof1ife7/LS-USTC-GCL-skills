@@ -1,0 +1,133 @@
+%\vspace{-0.05in}
+\section{Related Work}
+\hot{
+LLM agents have enabled new opportunities for SciVis through natural language interaction, workflow automation, and domain-specific analysis. Existing systems have explored autonomous SciVis pipelines, visualization-specific agents, and human-agent collaboration. As shown in Table~\ref{tab:contribution_matrix}, however, these capabilities are often studied in isolation. HiLSVA instead centers sustained human participation, combining domain-adapted SciVis agents with human oversight, mixed-initiative interaction, provenance-aware workflows, safe execution, and learn-at-test-time (LTT) adaptation from human feedback. These capabilities position agentic SciVis as a human-centered process in which autonomy supports, rather than replaces, human reasoning and exploration.}
+
+\vspace{-0.1in}
+\begin{table}[h]
+\caption{\hot{Comparison of representative agentic systems.}}
+\label{tab:contribution_matrix}
+\vspace{-0.1in}
+\centering
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{c|cccccc}
+\shortstack{method\\\ } &
+\shortstack{SciVis\\adaptation} &
+\shortstack{human\\oversight} &
+\shortstack{mixed-\\initiative} &
+\shortstack{workflow\\provenance} &
+\shortstack{safe\\execution} &
+\shortstack{LTT with\\human feedback}
+\\ \hline
+\rule{0pt}{2.4ex}
+Magentic-UI~\cite{mozannar2025magentic}
+& \ding{55} & \ding{51} & \ding{51} & \ding{55} & \ding{51} & \ding{55} \\
+
+Cocoa~\cite{feng2024cocoa}
+& \ding{55} & \ding{51} & \ding{51} & \ding{55} & \ding{55} & \ding{55} \\
+
+CowPilot~\cite{huq2025cowpilot}
+& \ding{55} & \ding{51} & \ding{55} & \ding{55} & \ding{55} & \ding{55} \\
+
+VizGenie~\cite{biswas2025vizgenie}
+& \ding{51} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{51} \\
+
+NLI4VolVis~\cite{ai2025nli4volvis}
+& \ding{51} & \ding{55} & \ding{51} & \ding{55} & \ding{55} & \ding{55} \\
+
+InferA~\cite{tam2025infera}
+& \ding{51} & \ding{55} & \ding{55} & \ding{51} & \ding{51} & \ding{55} \\
+
+SASAV~\cite{sun2026sasav}
+& \ding{51} & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} \\
+
+AI VIS co-scientist~\cite{miao2026toward}
+& \ding{51} & \ding{51} & \ding{55} & \ding{51} & \ding{55} & \ding{55} \\
+
+HiLSVA (ours)
+& \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} \\
+
+\end{tabular}
+}
+\vspace{-0.1in}
+\end{table}
+
+\vspace{-0.05in}
+\subsection{LLM-Based Agents}
+
+%\pin{
+%\textbf{General-purpose agents.} 
+%General-purpose LLM agents aim to operate across diverse environments with minimal task-specific engineering. Recent surveys highlight shared design patterns, emphasizing reasoning, planning, tool use, memory, and reflection as core capabilities~\cite{xi2025rise, masterman2024landscape}. Beyond single-step text generation, these agents are expected to autonomously decompose tasks, coordinate long-horizon actions, and flexibly integrate external knowledge sources. Key advances include enabling models to call APIs and external tools~\cite{schick2023toolformer, qin2023toolllm}, grounding their actions directly in operating systems and GUIs to interact with real software environments~\cite{wu2024oscopilot, zhang2024lookchain}, improving reasoning through tree-based search strategies that enable backtracking and exploration of multiple solution paths~\cite{yao2023treeofthoughts, koh2024treesearch}, and incorporating self-reflection mechanisms to automatically evaluate and refine agent behavior without human supervision~\cite{pan2024autonomous}. Together, these directions extend LLMs from passive predictors to active, embodied problem solvers capable of robust, multi-step interaction in complex and dynamic environments. 
+%
+%A recent trend is toward \emph{self-evolving agents}, which emphasize continual adaptation beyond static tool-chains. SEAgent~\cite{sun2025seagent} demonstrates how agents can autonomously learn new software through curriculum-driven exploration and reinforcement learning. Complementing this, Fang et al.\ \cite{fang2025comprehensive} provided a comprehensive survey of self-evolving agents, outlining key mechanisms for continual adaptation and highlighting open challenges in building lifelong, autonomous agentic systems.}
+
+\hot{
+\textbf{General-purpose agents.}
+General-purpose LLM agents aim to operate across diverse environments with minimal task-specific engineering. Recent surveys identify reasoning, planning, tool use, memory, and reflection as core capabilities of such systems~\cite{xi2025rise, masterman2024landscape}. Key advances include API and external-tool use~\cite{schick2023toolformer, qin2023toolllm}, interaction with operating systems and GUIs~\cite{wu2024oscopilot, zhang2024lookchain}, search-based reasoning with backtracking~\cite{yao2023treeofthoughts, koh2024treesearch}, and self-reflection for iterative refinement~\cite{pan2024autonomous}. These capabilities allow LLMs to move beyond single-step text generation toward long-horizon, tool-grounded problem solving. More recently, self-evolving agents have explored continual adaptation beyond static tool chains. For example, SEAgent~\cite{sun2025seagent} studies autonomous software learning through curriculum-driven exploration, while Fang et al.\ \cite{fang2025comprehensive} survey broader mechanisms and challenges for lifelong agentic systems.}
+
+%\pin{
+%\textbf{Visualization agents.}  
+%Compared with general-purpose agents, visualization agents focus on tasks where iterative refinement, visual feedback, and domain-specific evaluation are central. MatPlotAgent~\cite{yang2024matplotagent} introduces a framework for scientific data visualization with modules for query understanding, code generation, and visual feedback, along with a benchmark for systematic evaluation. LIDA~\cite{dibia2023lida} adopts a grammar-agnostic pipeline combining data summarization, goal exploration, and visualization specification, and proposes metrics such as visualization error rate (VER) and self-evaluated visualization quality (SEVQ). AVA~\cite{liu2024ava} frames visualization as a closed-loop optimization problem, adjusting rendering parameters through visual feedback, while ChatVis~\cite{peterka2025chatvis} emphasizes iterative refinement by generating and improving ParaView scripts in dialogue with users. CoDA~\cite{chen2025coda} proposes a fully agentic, collaborative framework for data visualization where specialized agents coordinate specification, refinement, and validation, highlighting how distributed agent teams can co-create visual analytics workflows. VOICE~\cite{jia2025voice} presents a multimodal conversational assistant that interprets visualizations, explains features, and supports analytic reasoning, showing how dialogue-driven interaction can enhance visualization comprehension. IntuiTF~\cite{wang2025intuitf} introduces an MLLM-guided optimization pipeline that automates transfer function tuning through iterative visual feedback, demonstrating that large models can meaningfully steer low-level volume rendering parameters. More recently, ParaView-MCP~\cite{liu2025paraview} connects multimodal LLMs to ParaView's API via MCP, enabling collaborative control in which agents and users share the same visualization session. BioImage-Agent~\cite{bioimage-agent} adopts a similar strategy within the napari platform, which is widely used for bioimaging and multidimensional microscopy data.}
+
+\hot{
+\textbf{Visualization agents.}
+Visualization agents adapt general agentic capabilities to tasks where visual feedback, iterative refinement, and domain-specific evaluation are central. MatPlotAgent~\cite{yang2024matplotagent} combines query understanding, code generation, and visual feedback for scientific plotting, while LIDA~\cite{dibia2023lida} employs a grammar-agnostic pipeline for data summarization, goal exploration, and visualization specification. AVA~\cite{liu2024ava} and IntuiTF~\cite{wang2025intuitf} further demonstrate how multimodal feedback can guide low-level visualization parameter optimization. Other systems emphasize collaborative, tool-grounded, or multi-agent workflows: ChatVis~\cite{peterka2025chatvis} iteratively generates and refines ParaView scripts through dialogue, CoDA~\cite{chen2025coda} coordinates specialized agents for visualization specification and validation, and ParaView-MCP~\cite{liu2025paraview} connects LLMs to ParaView through MCP-based structured tool calls. Similar domain-specific systems have been developed for bioimage visualization and topological data analysis, such as BioImage-Agent~\cite{bioimage-agent} and TopoPilot~\cite{gorski2026topopilot}. Furthermore, SciVisAgentSkills~\cite{ai2026scivisagentskills} explores reusable agent skills for improving general-purpose coding agents across SciVis tools. Vonderhorst et al.\ \cite{vonderhorst2026exploring} compared how different agent designs and interaction modalities affect multi-step SciVis task performance. While these approaches demonstrate the promise of LLMs for visualization creation, refinement, and automation, they primarily focus on agent capability, tool integration, or output generation rather than sustained human oversight throughout SciVis workflows.}
+
+
+\vspace{-0.05in}
+\subsection{Human–Agent Collaboration}
+
+Reintroducing humans into the decision loop challenges the pursuit of full automation, often introducing additional effort and coordination costs. However, empirical evidence suggests that pairing humans with agents can yield significant productivity gains compared to human-only workflows. For example, randomized controlled trials of GitHub Copilot have shown that developers complete programming tasks over 50\% faster with AI assistance~\cite{peng2023impact}. Meanwhile, studies warn that improvements in an AI system's standalone accuracy do not always translate into better team performance: model updates can break established user expectations, leading to incompatibility between human mental models and machine behavior~\cite{bansal2019updates, bansal2021does}.
+Communication remains another open challenge, as humans and agents must align on intent, interpretability, and \hot{appropriate levels of human oversight} to collaborate effectively~\cite{bansal2024challenges}.
+%\hot{These tensions highlight the dual nature of human-agent teaming, offering clear benefits but also risks when collaboration is not carefully designed and managed.}  
+
+\textbf{Multi-agent collaboration.} 
+Multi-agent systems provide one route for scaling coordination. Classical work emphasized robustness, modularity, and division of labor as the main benefits of distributed agents~\cite{tambe1998implementing, stone2000multiagent}. Modern approaches bring these ideas into the LLM era, enabling specialized agents to converse, plan, and solve problems collectively. Frameworks such as AutoGen~\cite{wu2023autogen} exemplify this paradigm, while recent surveys synthesize emerging methods for communication, specialization, and joint problem solving, along with open challenges in evaluation and safety~\cite{guo2024large,talebirad2023multi}.
+
+\begin{figure*}[htb]
+\centering
+\includegraphics[width=0.875\linewidth]{figs/overview.pdf}
+\vspace{-0.1in}
+\caption{Overview of HiLSVA.
+(a) %\textbf{Mixed-initiative agentic architecture}: 
+An orchestrator interprets user intent, constructs explicit stepwise plans, and coordinates specialized agents with bidirectional human–agent interaction.
+(b) %\textbf{Specialized visualization agents} 
+Specialized visualization agents execute SciVis actions via direct API calls or GUI control and report execution outcomes to the orchestrator.
+(c) %\textbf{Stepwise control and provenance tracking} 
+%Stepwise control and provenance tracking represent workflows as editable steps and record planned and executed actions, software states, and visualization outputs to support undo, branching, and reuse.
+Workflows are represented as editable steps, planned and executed actions, software states, and visualization outputs, with these recorded to support undo, branching, and reuse.
+(d) %\textbf{Sandboxed execution environments}: 
+Tool interactions run in isolated Docker containers, enabling safe, parallel execution across sessions.
+(e) %\textbf{Learn-at-test-time with human feedback}: 
+A self-improving agent reflects on execution outcomes, assesses uncertainty, queries users when needed, and updates a knowledge repository during inference.}
+\label{fig:overview}
+\vspace{-0.1in}
+\end{figure*}
+
+\textbf{Mixed-initiative systems.} 
+Beyond coordination among artificial agents, an equally important strand of research emphasizes the role of humans as integral members of the team. Horvitz's principles for mixed-initiative interfaces~\cite{horvitz1999principle} advocate balancing automation with user control, supporting uncertainty handling, dialogue, and smooth handoffs between humans and agents. Shneiderman and Maes~\cite{shneiderman-maes1997debate} emphasized that the central design tension is not between automation and control, but rather how to delegate effectively while preserving clarity, responsibility, and human judgment. Empirical work further demonstrates that interpretability enhances collaboration: explainable AI systems with visual explanations enable users to \hot{better understand and oversee model behavior}, thereby improving joint task performance compared to black-box models~\cite{senoner2024explainable}. In visualization specifically, Dhanoa et al.\ \cite{dhanoa2025agentic} argued that full automation is neither realistic nor desirable; visualization remains fundamentally human-centered, designed to amplify reasoning and support open-ended sensemaking rather than to replace human agency.
+
+\textbf{LLM-based collaboration systems.} 
+A growing line of work explores how LLM agents can share initiative with humans in open-ended tasks. Cocoa~\cite{feng2024cocoa} introduces a co-planning interface in which both the human and the agent decide on task decomposition upfront; however, the collaboration remains static, as dynamic handoffs or replanning are not supported. CowPilot~\cite{huq2025cowpilot} focuses on web navigation, providing pause, resume, and override capabilities that let humans recover from agent errors, yet lacks structured co-tasking or proactive negotiation beyond corrections. HULA~\cite{takerngsaksiri2025human} targets human-in-the-loop software development, demonstrating the benefits of pairing LLM agents with developers for code refinement, but its scope is restricted to a narrow task domain. Magentic-UI~\cite{mozannar2025magentic} advances the state of the art with fine-grained, mixed-initiative interaction: humans and agents can dynamically exchange control of subtasks, replan mid-execution, and jointly approve critical actions. 
+%\hot{While these systems highlight different strategies for collaboration, they often privilege either human control or agent autonomy, without fully reconciling the two in their workflows.}
+
+%\pin{
+%\textbf{Human–agent collaboration in SciVis.} 
+%SciVis poses unique challenges for collaboration, as tasks are inherently open-ended and success cannot be reduced to single-step correctness. VizGenie~\cite{biswas2025vizgenie} illustrates the promise of agentic pipelines that extend functionality by dynamically generating and validating visualization scripts, but its emphasis on self-refinement sidelines direct human participation in guiding the process. NLI4VolVis~\cite{ai2025nli4volvis} introduces multi-agent coordination and natural language interaction to volume visualization, enabling open-vocabulary queries and real-time editing. However, the architecture assumes agents operate with limited human oversight and lacks mechanisms for negotiating ambiguous goals or task handoffs. Complementing natural-language interaction, TexGS-VolVis~\cite{tang2025texgs} introduces textured Gaussian splatting to support real-time, geometry-consistent stylization and fine-grained scene manipulation in volumetric visualization. Zhang et al.\ \cite{zhang2025automatic} advanced semantic alignment for flow visualization, but primarily focus on natural language querying and automatic mapping of patterns, offering little support for iterative refinement with the user in the loop. InferA~\cite{tam2025infera} proposes a multi-agent system tailored to cosmological ensemble data, combining domain knowledge, multimodal interaction, and guided exploration to support scientific insights in highly complex simulation datasets. 
+
+%These systems advance agentic visualization but provide limited mechanisms for human steering in complex scenarios. HiLSVA is designed explicitly to bridge this gap. By grounding visualization in a human-in-the-loop agentic system, it treats humans as first-class collaborators, not just end-users. It integrates mixed-initiative principles to support dynamic handoffs, iterative refinement, and flexible goal negotiation. In doing so, it positions visualization not as a task to be automated away, but as a human-centered process in which agent autonomy amplifies rather than replaces human reasoning and exploration.}
+
+\hot{
+\textbf{Human–agent collaboration in SciVis.}
+SciVis poses unique challenges for collaboration, as tasks are open-ended, visually grounded, and difficult to specify completely in advance. Recent agentic SciVis systems have explored different ways to reduce this interaction burden. VizGenie~\cite{biswas2025vizgenie} dynamically generates and validates visualization scripts to extend system functionality, while NLI4VolVis~\cite{ai2025nli4volvis} supports natural language interaction, open-vocabulary querying, and real-time editing for volume visualization. TexGS-VolVis~\cite{tang2025texgs} further enables expressive scene editing through textured Gaussian splatting. Zhang et al.\ \cite{zhang2025automatic} study semantic alignment for natural-language-driven flow visualization. InferA~\cite{tam2025infera} supports multi-agent exploration of cosmological ensemble data. More recent systems also push toward increasingly autonomous workflows: SASAV~\cite{sun2026sasav} performs self-directed scientific analysis and visualization through automated data profiling, knowledge retrieval, and parameter exploration for visualization, while AI VIS co-scientist~\cite{miao2026toward} studies an end-to-end agent harness for generating visual analysis applications from high-level task descriptions. These systems demonstrate the growing capabilities of LLM-based agents for SciVis, but primarily emphasize natural-language interaction, autonomous execution, or domain-specific analysis.}
+
+\vspace{-0.05in}
+\subsection{Evaluating Human–Agent Collaboration}  
+
+Measuring the effectiveness of human–agent teams requires going beyond outcome metrics to capture process, interaction quality, and consistency.
+\hot{
+Collaborative Gym~\cite{shao2024collaborative} provides a modular environment for benchmarking human-agent teaming, while $\tau$-bench~\cite{yao2024tau} evaluates tool-augmented agents through multi-turn interactions with humans and APIs under domain-specific constraints. Fragiadakis et al.\ \cite{fragiadakis2024evaluating} further argued that evaluation should integrate both quantitative and qualitative measures to assess interpretability, transparency, and the quality of collaboration. Extending this perspective to visualization, Ai et al.\ \cite{Ai-GenAI25} emphasized systematic evaluation of agentic SciVis systems, and Do et al.~\cite{do2026svlat, Do-VISSP26} further highlighted the importance of rigorously assessing human and multimodal LLMs' understanding and interpretation capabilities in SciVis.}
+
+%Collaborative Gym~\cite{shao2024collaborative} provides a modular environment for benchmarking human–agent teaming with emphasis on adaptability and role allocation. $\tau$-bench~\cite{yao2024tau} targets tool-augmented LLM agents, simulating multi-turn interactions with both humans and APIs while enforcing domain-specific rules. Fragiadakis et al.\ \cite{fragiadakis2024evaluating} further argued that evaluation must integrate quantitative and qualitative measures to assess not only task success but also trust, interpretability, and ethical alignment. Extending this perspective to visualization, Ai et al.\ \cite{Ai-GenAI25} emphasized the need for systematic and reproducible evaluation of agentic SciVis systems.
+
+Building on these insights and the human-centered nature of SciVis workflows, we evaluate HiLSVA along three axes: (1) autonomous vs.\ human-in-the-loop operation to assess mixed-initiative benefits, (2) the effect of user expertise on interaction patterns and outcomes, and (3) case studies that illustrate system behavior in realistic SciVis scenarios. \hot{Unlike fully automated benchmarks such as NL2SciVis~\cite{mathai2026nl2scivis} and SciVisAgentBench~\cite{ai2026scivisagentbench}, human-in-the-loop studies inherently involve participants with different backgrounds and expertise levels, making large-scale reproducible benchmark-style evaluation difficult. Therefore, we focus on controlled user studies and qualitative analyses that capture the collaborative nature of human–agent SciVis workflows.}

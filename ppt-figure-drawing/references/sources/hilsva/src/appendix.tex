@@ -1,0 +1,51 @@
+\newpage
+\clearpage
+
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+%\setcounter{page}{1}
+
+%\vspace{-0.05in}
+\section{Additional User Study Results}
+\label{app:usr}
+
+{\bf Quantitative results.}
+We evaluated the accessibility and perceived effectiveness of HiLSVA through a post-study questionnaire. After completing the tasks, all participants provided ratings on a 1–5 Likert scale for 14 questions, along with qualitative feedback on the system's strengths, challenges, and potential improvements (see the supplementary material). The aggregated results are shown in Figure~\ref{fig:survey}.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\linewidth]{figs/questionnaire_distribution.pdf}
+\vspace{-0.25in}
+\caption{
+Survey responses to 14 post-study questions, along with mean scores (on a 1–5 scale) and standard deviations.
+}
+\label{fig:survey}
+\end{figure}
+
+Overall, participants reported highly positive experiences with the system, with an average score of 4.66 across all questions.
+\hot{Collapsing the two expert groups ($n=7$), experts rated the system slightly lower than non-experts ($4.51$ vs.\ $4.87$; Mann-Whitney $p=0.080$, Cliff's
+$\delta=-0.63$), consistent with non-experts benefiting more from agent assistance while expert users judged it more critically.}
+Ratings of efficiency and overall effectiveness were consistently strong, with Q1 (task efficiency) receiving 4.67$\pm$0.47. The system's integration and learnability were also well received, with Q3 (system integration) at 4.50$\pm$0.65 and Q4 (ease of learning) at 4.58$\pm$0.64, indicating that participants quickly understood and adopted the workflow.
+
+Several questions focused on human-agent interaction and control. Participants expressed a strong sense of control over the workflow, with Q6 (ability to review and approve actions) rated at 4.75$\pm$0.60 and Q7 (ability to adjust autonomy levels) at 4.83$\pm$0.37. Transparency-related aspects received some of the highest scores in the study, including Q8 (clarity of system feedback, 4.92$\pm$0.28), Q9 (usefulness of stepwise provenance for understanding system behavior, 4.92$\pm$0.28), and Q10 (ability to revisit previous steps, 5.00$\pm$0.00). These results suggest that the system's stepwise planning and provenance-tracking mechanisms effectively supported users' understanding and \hot{oversight}.
+
+The mixed-initiative design was also positively evaluated. Participants rated the combination of natural-language interaction and direct manipulation highly (Q11, 4.67$\pm$0.62) and agreed that the system could recognize uncertainty and appropriately request guidance (Q12, 4.50$\pm$0.76). In addition, Q13 (benefit from accumulated knowledge) received 4.50$\pm$0.65, indicating that the LTT mechanism was noticeable and useful during interaction. The overall interface usability was similarly strong, with Q14 rated at 4.83$\pm$0.37.
+
+The lowest score was observed for Q2 (ability to complete tasks without assistance), with 3.92$\pm$1.11. The larger variance suggests differing expectations across participants, particularly between experts and novices. This is expected, as the four tasks involve non-trivial SciVis techniques that are challenging without prior experience. Despite this, all participants completed the tasks with high accuracy when the system provided support. This aligns with HiLSVA's design goal as a collaborative system, where human involvement remains integral while the agent lowers barriers to complex visualization workflows.
+
+{\bf Qualitative feedback.}
+Participants across all levels of expertise provided insightful feedback on the strengths and limitations of HiLSVA. A common theme among all groups was the value of \emph{human–agent collaboration}. Several participants highlighted the system's ability to support iterative refinement, with a SciVis expert highlighting ``{\em the way that user and agent can work together to refine the visualization},'' and a domain scientist emphasizing the usefulness of step-by-step planning for first-time users.
+
+Another frequently mentioned strength was the system's \emph{interactivity and controllability}. Domain scientists emphasized that the system is ``{\em controllable for visualization through text description},'' \hot{highlighting the value of expressing visualization intent without requiring detailed knowledge of visualization software or scripting.} Participants also highlighted the mixed-initiative interaction, particularly the agent's ability to request guidance when uncertain, described as ``{\em a very cool feature}.'' In addition, users appreciated the integration of multiple interaction mechanisms, including both code-based execution and direct tool control through MCP. 
+%\pin{They also valued the system's autonomous capabilities, such as orchestrating external tools, and the step-by-step workflow that supports iterative refinement.}
+\hot{They also valued the system's autonomous capabilities, particularly its ability to integrate external tools and information sources within a unified workflow, reducing context switching and supporting iterative refinement.}
+
+Despite these strengths, participants reported challenges related to \emph{latency and system responsiveness}. Multiple users noted that the system could be slow sometimes, with comments such as ``{\em LLM takes too long to respond}'' and ``{\em the latency issue makes the visualization procedure pretty long}.'' In addition, several participants mentioned issues with system stability, including GUI inconsistencies and occasional crashes.
+
+Feedback also revealed opportunities for improving \emph{information presentation}. Some expert users found the system outputs overly verbose, noting that ``{\em output always contains too much information without highlighting},'' and suggested mechanisms to prioritize critical information. Novice users, on the other hand, expressed a need for more guidance, including clearer explanations of visualization concepts and domain-specific terminology.
+\hot{While tasks that require greater analysis and domain knowledge can benefit from stronger human oversight, novice users may still prefer higher autonomy levels because they lack the expertise to guide the workflow.}
+
+Finally, participants suggested improvements to \emph{workflow efficiency and usability}, including better session management, voice interaction, and more expert-curated default settings. In particular, several novice users requested presets derived from expert knowledge to effectively create visualizations without requiring domain expertise.
+
+\hot{These observations reveal several practical limitations and opportunities for improvement. Latency was primarily associated with planning and external LLM response times. GUI inconsistencies were caused by known synchronization limitations in ParaView that would require backend-level modifications to address fully. Conflicting operations typically caused occasional crashes, although the containerized architecture enables straightforward session recovery. User feedback on verbose outputs motivated a redesign that suppresses intermediate reasoning and tool-calling traces in favor of concise analytical results. Finally, the differing needs of novice and expert users suggest opportunities for adaptive guidance, recommendations, and expert-derived presets that better support complex analytical tasks.}

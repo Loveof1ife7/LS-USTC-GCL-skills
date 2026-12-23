@@ -1,0 +1,275 @@
+%\vspace{-0.05in}
+\section{Results and Evaluation}
+
+This section presents our approach to analyzing and evaluating HiLSVA. We combine structured case studies, a controlled user study followed by surveys and interviews, and multimodal analysis integrating benchmark-driven quantitative metrics and qualitative evaluations. Together, these methods enable a comprehensive investigation of how mixed-initiative agentic systems can support data exploration, visualization construction, and \hot{scientific analysis}.
+For the backbone LLM, we adopt GPT-5.2 for the orchestrator and Claude-Sonnet-4.6 for the other tool agents.
+
+% show identity
+%\hot{The user study conducted in this work was approved by the Institutional Review Board at the University of Notre Dame (No. 18-01-4334).} 
+% hide identity
+The Institutional Review Board at our University approved the user study conducted in this work.
+%\pin{Before accessing the study materials, all participants were provided informed consent.} 
+\hot{Before accessing the study materials, all participants reviewed and signed an informed consent form.} They received an explanation of the study's objectives and procedures, and consent was documented by completing a hard-copy consent form.
+
+\begin{comment}
+\vspace{-0.05in}
+\subsection{SciVis Stages Needing Human-in-the-Loop Assistance}
+
+Our evaluation is grounded in three canonical stages of SciVis, each reflecting distinct forms of human–agent collaboration and the corresponding analytical demands. 
+%
+The first stage, {\bf data exploration}, involves familiarizing oneself with unfamiliar multidimensional datasets. During this stage, users must determine which visualization techniques are appropriate, identify salient structural components, and decide how to initiate the analytic process. HiLSVA supports this phase by generating preliminary visualizations, offering suggestions on techniques, and enabling users to rapidly inspect representative renderings of the data.
+%
+The second stage, {\bf data visualization}, involves constructing visualization workflows that are suitable for answering analytical questions. This stage is mixed-initiative: both the agent and the user contribute to planning, step specification, and refinement. HiLSVA's interactive execution, action-approval safeguards, and step editor features enable users to intervene at any point. Meanwhile, the system's test-time learning capabilities enable the agent to request clarification or dynamically adapt its behavior. Because visualization workflows are inherently iterative and prone to ambiguity, this stage forms the centerpiece of our empirical study.
+%
+The third stage, {\bf scientific analysis}, focuses on interpreting visualization results to extract insights. Analysts often revisit earlier stages to refine renderings or explore alternative pipelines. HiLSVA's workflow provenance features and reversible state transitions are particularly relevant here, enabling users to revisit earlier states or compare alternative visualization outcomes. By structuring the evaluation around these stages, we aim to examine when, where, and why human-in-the-loop agentic assistance enhances the analytic process.
+
+\vspace{-0.05in}
+\subsection{Case Studies}
+
+To demonstrate HiLSVA's capabilities and generate diverse interaction trajectories, we design \hot{three case study classes} that reflect increasing levels of analytic complexity.
+%
+The first class, {\bf basic action tasks}, assesses whether HiLSVA can reliably perform fundamental tool operations, such as loading data, adjusting camera views, applying filters, or generating screenshots. These tasks serve as a diagnostic check of the system's underlying reliability in tool use.
+%
+The second class, {\bf visualization workflow tasks}, evaluates HiLSVA's ability to collaborate with users to construct meaningful visualization pipelines. These tasks require multi-step reasoning, coordinated planning, and negotiation between the system and the user. They include tasks such as isolating regions of interest, generating meaningful isosurfaces, refining transfer functions, or producing comparative views. These workflows allow us to study mixed-initiative behavior in depth.
+%
+The third class, {\bf scientific analysis tasks}, examines whether HiLSVA can support insight-oriented analysis. These tasks involve open-ended questions with ill-defined goals, such as identifying anomalies, detecting structural features, or guiding users toward domain-relevant findings. Here, the ability to integrate user feedback, propose alternative paths, and maintain a traceable workflow is crucial. These tasks enable us to assess the system's ability to facilitate reasoning and discovery, rather than merely executing commands.
+\end{comment}
+
+\vspace{-0.05in}
+\subsection{SciVis Stages and Case Study Design}
+
+Our evaluation is structured around three canonical SciVis stages: {\em data exploration}, {\em data visualization}, and {\em scientific insight}, which guide us in designing case studies of increasing analytic complexity.
+%
+In the {\bf data exploration} stage, users familiarize themselves with unfamiliar multidimensional datasets by selecting visualization techniques, identifying salient structures, and determining how to begin analysis. This aligns with our {\bf basic action tasks}, which test HiLSVA's reliability in executing foundational operations such as loading data, adjusting views, filtering, and generating renderings.
+%
+The {\bf data visualization} stage focuses on developing iterative, mixed-initiative workflows to address analytical questions. Here, both user and agent collaborate through planning, refinement, and clarification. This corresponds to our {\bf visualization workflow tasks}, which require multi-step reasoning, coordinated pipeline construction, and negotiation to isolate regions of interest, refine transfer functions, or generate comparative views.
+%
+Finally, the {\bf scientific insight} stage focuses on moving beyond direct visualization of raw data to derive, compare, and interpret scientifically meaningful features. This parallels our {\bf \hot{scientific analysis} tasks}, which involve analysis-driven, open-ended objectives such as computing derived quantities, identifying structural patterns, and extending workflows across different simulation conditions. HiLSVA's adaptive behavior and the ability to reuse previously learned workflows are particularly critical at this stage.
+%
+By aligning evaluation stages with progressively complex task classes, we systematically examine when and how human–agent collaboration enhances analytic reasoning.
+
+\vspace{-0.05in}
+\subsection{Case Studies}
+
+%\pin{I keep the tornado as a visualization workflow case for now. We might have two workflow cases, one for volume visualization and one for flow visualization. Not sure for now what a basic action case would be.}
+
+We present five case studies of varying complexities to showcase HiLSVA's capabilities. These include two basic action tasks (foot and hurricane), two visualization workflow tasks (tornado and combustion), and one \hot{scientific analysis} task (half-cylinder). 
+\hot{For brevity, the case studies begin after a visualization strategy has been selected. In practice, HiLSVA supports co-planning to help users identify suitable visualization and analysis techniques from high-level goals.}
+
+{\bf Foot.} 
+The dataset is a CT scan of a human foot with a resolution of 125$\times$255$\times$183. 
+We use this example to illustrate a basic action task. 
+As shown in Figure~\ref{fig:foot}, the user first requests an initial isosurface visualization to reveal bone structures while distinguishing bone from surrounding skin and soft tissue. 
+The HiLSVA orchestrator generates a plan that loads the dataset, extracts isosurfaces that separate bone from surrounding tissue, and assigns colors to highlight anatomical structures. 
+After the plan is approved, the ParaView agent executes these steps and produces an initial isosurface visualization.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\linewidth]{figs/foot.pdf}
+\vspace{-0.2in}
+\caption{
+Case study of the foot (basic action task).
+HiLSVA generates an initial isosurface visualization, retrieves an anatomy reference from the web, and supports user-driven refinement through direct GUI interaction.
+}
+\label{fig:foot}
+\vspace{-0.1in}
+\end{figure}
+
+Next, the user asks HiLSVA to download a labeled anatomy image of the human foot showing the metatarsals and phalanges. 
+The web surfer retrieves this reference from the internet, providing anatomical context that is not directly available from the raw visualization. 
+By comparing the current isosurface with the anatomical reference, the user observes that the metatarsals are clearly visible, whereas the phalanges are only partially visible. 
+Further refinement through natural language alone would require specifying detailed parameters, such as precise isovalues or camera adjustments, which can be cumbersome. 
+Instead, HiLSVA's mixed-initiative interaction allows the user to directly control the ParaView GUI and make fine-grained adjustments to the visualization. 
+Through this interactive refinement, the user quickly improves the isosurface rendering and makes the anatomical structures more clearly visible.
+\hot{This example demonstrates how HiLSVA supports data exploration through iterative visualization refinement and contextual information retrieval.}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\linewidth]{figs/isabel.pdf}
+\vspace{-0.2in}
+\caption{
+Case study of the hurricane (basic action task).
+HiLSVA first constructs a horizontal slice of the temperature field, then analyzes the data distribution and overlays contour lines to better reveal the temperature distribution.
+}
+\label{fig:isabel}
+\vspace{-0.1in}
+\end{figure}
+
+{\bf Hurricane.}
+The dataset is an atmospheric simulation of Hurricane Isabel with a resolution of 500$\times$500$\times$100. 
+In this example, we use the temperature field at a single time step to examine the hurricane structure. 
+We use this example to demonstrate a basic action task supported by HiLSVA. 
+As shown in Figure~\ref{fig:isabel}, the user first requests a visualization of the hurricane by creating a horizontal slice along the $z$-axis and applying a preset colormap. 
+The HiLSVA orchestrator generates a plan that loads the dataset, extracts a horizontal slice at $z=49.5$, and applies the preset \textsf{Color to Warm} colormap. 
+After plan approval, the ParaView agent executes these steps and produces an initial slice visualization.
+
+
+However, the resulting image does not clearly reveal the hurricane structure.
+The user therefore asks the system to overlay contour lines on the slice to highlight the temperature distribution better.  
+In response, the orchestrator first computes a histogram of the sliced data to determine the value range, then generates contour lines using linearly sampled values within this range. 
+The ParaView agent executes these steps and overlays black contour lines on the slice, making the hurricane's structure and temperature gradients more clearly visible.
+\hot{This example illustrates how HiLSVA supports exploratory analysis by refining visual representations to reveal salient temperature structures.}
+
+
+{\bf Tornado.}
+The dataset is a vector field representing a simulated tornado, with a resolution of 64$\times$64$\times$64. We use it to show a visualization workflow task supported by HiLSVA. As shown in Figure~\ref{fig:tornado}, the user first specifies basic requirements and asks the system to load the dataset. The user then requests a streamline visualization using ParaView's \textsf{Stream Tracer} filter with a \textsf{Point Cloud} seeding strategy. However, the user is uncertain about the optimal parameter configuration, including the seeding sphere center, radius, and maximum streamline length, and therefore wishes to explore alternative settings.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\linewidth]{figs/tornado.pdf}
+\vspace{-0.2in}
+\caption{
+Case study of the tornado (visualization workflow task).
+HiLSVA explores parameters for visualizing streamlines, supports rolling back to the selected trial, and adds knowledge-guided glyph visualization. 
+}
+\label{fig:tornado}
+\vspace{-0.1in}
+\end{figure}
+
+In response, the HiLSVA orchestrator generates a five-step plan. The workflow begins by loading the dataset and setting the background color. The system then performs three parameter trials. Trial 1 places the seeding sphere at the volume's center [31.5, 31.5, 31.5] (the data extent is [0, 63]) with radius 10 and maximum streamline length 512. Trial 2 shifts the seeding sphere's center to [31.5, 31.5, 47.5] while keeping other parameters fixed. Trial 3 moves the seeding sphere's center back to the volume's center and increases its radius to 20. HiLSVA presents the resulting visualizations and prompts the user to select the preferred configuration or request further refinement.
+
+After inspecting the results, the user identifies Trial 2 as optimal and requires no further tuning. Using HiLSVA's provenance-aware workflow monitor, the user can instantly restore the ParaView state corresponding to Trial 2 with a single click. All parameters and rendering states are faithfully recovered. Building on the selected streamline visualization, the user next requests a \textsf{Glyph} filter on the original vector field using arrow glyphs. The self-improving agent consults the knowledge repository and retrieves expert guidance indicating that glyphs should be oriented by the velocity vector and scaled by velocity magnitude. Guided by this knowledge, the orchestrator generates a new plan and instructs the ParaView agent to produce colored arrow glyphs scaled by velocity magnitude using the same color map. 
+
+After generating the glyph visualization, the self-improving agent performs a self-reflection step to evaluate the results and identify parameters that could further improve clarity. It suggests adjusting the streamline tube radius and asks the user for confirmation. The user agrees and requests wider stream tubes. The ParaView agent then applies a \textsf{Tube} filter and increases the tube radius from 0.1 to 0.25, and saves the final visualization.
+
+Finally, the user may optionally preserve the workflow for future reuse. HiLSVA stores not only the stepwise plan but also the full provenance record, including ParaView states and intermediate visualization snapshots. These artifacts can be reloaded in later sessions or referred to in other sessions. %\hot{Additional testing results with time-varying and ensemble datasets are presented in Section~\ref{sec:app:tved} in the Appendix.}
+\hot{This case demonstrates how mixed-initiative interaction helps users evaluate alternatives and refine visualization designs.}
+
+{\bf Combustion.}
+The dataset is a multivariate, time-varying simulation of turbulent reacting flow. In this example, we use two scalar variables: \texttt{mixfrac}, representing the mixture fraction of fuel and oxidizer, and \texttt{Y\_OH}, the mass fraction of the hydroxyl radical, a commonly used indicator of reaction zones in combustion. We use a downsampled version of the dataset containing 33 timesteps, with a resolution of 240$\times$360$\times$60.
+As shown in Figure~\ref{fig:combustion}, the user first requests visualization of the time-varying \texttt{Y\_OH} variable and asks the system to export the animation as a video. The HiLSVA orchestrator generates a plan comprising three steps: determining the number of timesteps in the dataset, loading the time-varying \texttt{Y\_OH} field, and performing volume rendering using the previously used colormap before exporting the animation. To determine the number of timesteps, the file surfer inspects the directory structure and identifies 33 raw data files corresponding to individual timesteps.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\linewidth]{figs/combustion.jpg}
+\vspace{-0.2in}
+\caption{
+Case study of the combustion (visualization workflow task).
+HiLSVA visualizes the time-varying \texttt{Y\_OH} scalar field using volume rendering, exports an animation, and then loads the \texttt{mixfrac} scalar field to generate an isosurface visualization across all timesteps.
+}
+\label{fig:combustion}
+\vspace{-0.1in}
+\end{figure}
+
+Before visualization, the self-improving agent retrieves a previously learned configuration from the knowledge repository, suggesting the use of a dedicated colormap for volume rendering. This configuration was learned from prior interactions with the user and stored as reusable knowledge, enabling HiLSVA to adapt visualization parameters to user-specific preferences. Guided by this retrieved knowledge, the ParaView agent loads all timesteps of the \texttt{Y\_OH} field and performs volume rendering across the sequence. The resulting frames are then exported as a video at the requested frame rate.
+
+After the animation is generated, the user requests further analysis using another variable in the dataset, \texttt{mixfrac}, which shares the same temporal resolution. The user asks the system to load the time-varying field and extract an isosurface with an isovalue of 0.4. The ParaView agent loads the 33 \texttt{mixfrac} timesteps, generates an isosurface visualization for each, and exports the animation as an image sequence.
+\hot{This example highlights how HiLSVA supports iterative workflow refinement for multivariate, time-varying datasets.}
+
+{\bf Half-cylinder.} 
+The dataset is a small ensemble of numerical simulations of incompressible 3D flow around a half-cylinder. Each ensemble member corresponds to a different Reynolds number, and the simulations were resampled from adaptive unstructured grids onto a regular grid. In this example, we use a single timestep from the Reynolds number $Re=640$ case on a regular grid of 640$\times$240$\times$80. We use this example to demonstrate a \hot{scientific analysis} task supported by HiLSVA. \hot{Unlike the previous workflow-oriented examples, this case focuses on analysis-driven exploration. Users are not required to know specific vortex-identification techniques, such as the Q-criterion or
+$\lambda_2$ in advance. Instead, users may begin with high-level goals, such as exploring flow structures or identifying regions of complex behavior. Through co-planning and iterative dialogue, HiLSVA can propose candidate analysis strategies, explain their purpose, and execute the corresponding workflow. Domain experts may choose to specify particular analysis methods directly, which can further accelerate the process, but such knowledge is not required to initiate the analysis.} 
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\linewidth]{figs/half-cylinder.pdf}
+\vspace{-0.2in}
+\caption{
+Case study of the half-cylinder (\hot{scientific analysis} task).
+HiLSVA begins with a glyph-based visualization of the vector field, then computes and visualizes the Q-criterion and $\lambda_2$ fields to reveal vortex structures. The system further saves this successful workflow as reusable knowledge and supports extending the analysis to additional Reynolds numbers.
+}
+\label{fig:half-cylinder}
+\vspace{-0.1in}
+\end{figure}
+
+As shown in Figure~\ref{fig:half-cylinder}, the user first requests a glyph-based visualization of the vector field using arrow glyphs. The ParaView agent then loads the dataset and generates the initial glyph visualization. However, the resulting visualization does not clearly reveal the underlying flow structures. Rather than stopping at this initial rendering, the user asks the system to help identify vortex regions through more scientifically meaningful analysis. This shift from direct depiction to derived-field analysis exemplifies a characteristic of \hot{scientific analysis} tasks: the goal is not only to visualize the data but also to uncover latent structures that support interpretation. In response, HiLSVA generates a plan to compute the Q-criterion, asks for approval before executing the generated script, and saves the resulting scalar field. The script computes
+$Q=\tfrac{1}{2}\left(\|\bm{\Omega}\|^2-\|\mathbf{S}\|^2\right)$,
+where $\mathbf{S}=\tfrac{1}{2}(\mathbf{J}+\mathbf{J}^\top)$ and $\bm{\Omega}=\tfrac{1}{2}(\mathbf{J}-\mathbf{J}^\top)$ are the symmetric and antisymmetric parts of the velocity gradient tensor $\mathbf{J}$. The ParaView agent then loads the computed Q-criterion field and applies volume rendering with a user-specified transfer function to highlight regions with $Q>0$, revealing coherent vortex structures much more clearly than the initial glyph rendering.
+
+Next, the user asks HiLSVA to analyze the flow further using the $\lambda_2$ method, another vortex identification measure. Similar to the previous step, the system generates and executes a second script to compute $\lambda_2$ from the original vector field, saves the result as a scalar field, and loads it into ParaView. The ParaView agent then creates three isosurfaces at different negative isovalues to visualize vortex structures at multiple strengths. Compared with the Q-criterion volume rendering, the $\lambda_2$ visualization offers an alternative perspective on the organization and relative intensity of vortical flow features. Together, these two visualizations of derived fields provide complementary evidence for interpreting the wake structure behind the half-cylinder.
+
+This case study also highlights HiLSVA's mixed-initiative and self-improving capabilities during scientific analysis. After computing the Q-criterion and visualizing regions with $Q>0$, HiLSVA summarizes this successful workflow through self-reflection and stores it as reusable knowledge. When the user later requests the $\lambda_2$ analysis, the system retrieves this prior experience on vortex identification to guide the subsequent workflow, reducing the need for the user to specify each intermediate step manually. After both visualizations are generated, the user can compare their results and decide how to proceed.
+
+Finally, after obtaining the Q-criterion and $\lambda_2$ visualizations for the $Re=640$ case, the user asks the system to extend the same analysis to the other data with different Reynolds numbers. HiLSVA can therefore apply these computations in batch, although we do not show the additional results here due to space limitations. Overall, this example illustrates how HiLSVA supports \hot{scientific analysis} by going beyond direct visualization of raw data and enabling users to derive, validate, and compare scientifically meaningful flow features. \hot{As a mixed-initiative system, HiLSVA supports human-guided scientific analysis rather than autonomous scientific discovery. Assessing whether such workflows lead to discoveries requires longitudinal studies with domain scientists and remains an important direction for future work.}
+
+
+\vspace{-0.05in}
+\subsection{User Study}
+
+{\bf Experiment setup.}
+We conducted a controlled user study with 12 participants under the University's IRB protocol. To examine how HiLSVA supports users with different mental models and prior experience, we recruited participants across three expertise levels: three SciVis experts, four domain scientists with familiarity with scientific datasets but limited experience with visualization tools, and five novices with neither domain nor visualization expertise. Each participant used HiLSVA on a workstation equipped with an NVIDIA RTX 5090 GPU and two 32-inch displays at 3840$\times$2160 resolution. All participants completed the full study and received \$30 compensation. \hot{Two authors administered the study sessions, while all tasks were completed independently by the participants. Throughout the study, HiLSVA logged user-agent interactions and workflow plans and generated visualizations for subsequent quantitative and qualitative analyses.}
+
+%Each session began with a short orientation, during which participants were introduced to the HiLSVA interface and its core capabilities. Participants then completed a brief free-exploration period to become familiar with the system before starting the formal tasks. Throughout the study, HiLSVA logged user–agent interactions, including chat messages, workflow plans, responses to task-related questions, and generated visualizations, supporting both quantitative analysis of task outcomes and qualitative analysis of interaction behaviors.
+
+To evaluate the effect of human involvement, we studied three autonomy configurations with increasing degrees of mixed initiative: (1) full-autonomous mode, in which the system executed with minimal user intervention; (2) half-autonomous mode without LTT, in which participants could provide guidance but the self-improving component was disabled; and (3) mixed-initiative mode with LTT enabled, in which the system could retrieve prior knowledge, reflect on uncertainty, and proactively solicit user feedback.
+\hot{Because these modes vary in both human involvement and the availability of LTT, our study does not isolate the independent effect of LTT. Since LTT depends on user feedback to accumulate and retrieve knowledge, a controlled ablation would also require standardizing user interactions, which we leave to future work.}
+
+
+For the first three tasks (hurricane, foot, and tornado), each participant was assigned a different autonomy mode for each case, ensuring that each participant experienced all three modes exactly once. We further balanced assignments across participants so that each mode was explored the same number of times. For the fourth task (combustion), participants were allowed to choose their preferred autonomy setting, enabling us to observe which level of control they naturally favored after gaining experience with the system.
+%
+We did not include the half-cylinder case in the user study because interpreting the Q-criterion and $\lambda_2$-based vortex identification requires substantial domain knowledge in flow analysis, which could be difficult for novice participants to understand reliably.
+
+{\bf Tasks and procedure.}
+The study followed a four-phase workflow: introduction, exploration, task execution, and post-task survey. In the introduction phase, participants watched a short demonstration of HiLSVA using the entropy field from the Richtmyer–Meshkov instability simulation. They were introduced to the main interface and its interaction mechanisms. In the exploration phase, they were given time to freely interact with the system on the same dataset, ask questions, and become comfortable with the workflow before beginning the recorded task session.
+
+In the task execution phase, participants completed four visualization tasks spanning both basic operations and more complex workflow construction. The hurricane case involves slice-based scalar field visualization, histogram inspection, and contour refinement. The focus of the foot case is on isosurface rendering, external anatomy reference retrieval, and visualization refinement for clearer bone identification. The tornado case examines vector field visualization through iterative streamline exploration, trial selection, rollback, and glyph-based refinement. The combustion case involves time-varying multivariate analysis, including timestep identification, volume rendering, and animation of the \texttt{Y\_OH} field, as well as isosurface animation of the \texttt{mixfrac} field. In all tasks, participants also answered several interpretation questions about the resulting visualizations, allowing us to assess both task completion and understanding of the data.
+
+After completing the interactive tasks, participants filled out a post-study questionnaire covering background, usability, interpretability, \hot{perceived transparency}, and the quality of human–agent collaboration. \hot{The questionnaire was designed as a task-specific instrument to evaluate key design goals of HiLSVA. It captures participants' subjective perceptions of system transparency, rather than providing a comprehensive evaluation of trust calibration.} These survey responses, along with the recorded interaction logs and videos, were used to support our qualitative analysis of how users with varying levels of expertise engaged with HiLSVA across different autonomy settings. The detailed user study protocol is provided in the supplementary material.
+
+\begin{table}[htb]
+\centering
+\caption{
+User study results. Time is reported in minutes. The first three tasks use balanced assignments across autonomy modes (FA: full-auto, HA: half-auto, MI: mixed-initiative). In Task 4 (combustion), participants selected their preferred mode, and we report the chosen mode and its execution time. The last row reports mean$\pm$std.
+}
+\label{tab:user_study_full}
+\vspace{-0.1in}
+\begin{adjustbox}{width=\columnwidth}
+\begin{tabular}{l l ccccccc c}
+\toprule
+Pcp. & Expertise 
+& \makecell{Exp. \\ Time}
+& \makecell{Comp. \\ Time}
+& \makecell{FA \\ Time}
+& \makecell{HA \\ Time}
+& \makecell{MI \\ Time}
+& \makecell{Task 4 \\ Time}
+& \makecell{Task 4 \\ Mode}
+& \makecell{Q\&A \\ Accuracy} \\
+\midrule
+P1  & expert & 15 & 67 & 13 & 22 & 24 & 8  & MI & 12 / 12 \\
+P2  & scientist & 9  & 47 & 6  & 9  & 15 & 17 & MI & 12 / 12 \\
+P3  & novice    & 7  & 55 & 18 & 12 & 13 & 12 & HA & 11 / 12 \\
+P4  & novice    & 10 & 38 & 7  & 7  & 14 & 10 & HA & 12 / 12 \\
+P5  & novice    & 5  & 41 & 10 & 13 & 10 & 8  & FA & 12 / 12 \\
+P6  & expert & 4  & 37 & 9  & 11 & 9  & 8  & FA & 12 / 12 \\
+P7  & novice    & 14 & 37 & 10 & 10 & 9  & 8  & MI & 11 / 12 \\
+P8  & expert & 7  & 51 & 11 & 16 & 14 & 10 & FA & 12 / 12 \\
+P9  & scientist & 5  & 27 & 7  & 6  & 8  & 6  & FA & 12 / 12 \\
+P10 & scientist & 10 & 54 & 10 & 15 & 13 & 16 & FA & 12 / 12 \\
+P11 & scientist & 4  & 51 & 10 & 11 & 18 & 12 & FA & 12 / 12 \\
+P12 & novice    & 5  & 36 & 7  & 8  & 15 & 6  & FA & 11 / 12 \\
+\midrule
+%Mean$\pm$Std 
+& ---
+& 7.92$\pm$3.75 
+& 45.08$\pm$11.03 
+& 9.83$\pm$3.27 
+& 11.67$\pm$4.44 
+& 13.50$\pm$4.46 
+& 10.08$\pm$3.58 
+& --- 
+& 11.75$\pm$0.45 / 12 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\vspace{-0.1in}
+\end{table}
+
+{\bf Task performance.}
+As summarized in Table~\ref{tab:user_study_full}, HiLSVA supported strong task performance across all 12 participants: all participants completed the study, and accuracy on the domain-specific interpretation questions averaged 11.75 out of 12. For the first three tasks, we ensured that each task was explored the same number of times under each autonomy mode, enabling a fair comparison of execution time. Under this controlled setup, execution time was lowest in the full-auto mode ($9.83\pm3.27$ min), followed by half-auto mode ($11.67\pm4.44$ min), and highest in mixed-initiative mode ($13.50\pm4.46$ min). 
+%\pin{This pattern reflects a tradeoff between execution speed and human oversight. Increased human involvement introduces interaction overhead while enabling verification, clarification, and intervention.}
+\hot{Because each participant experienced all three modes, we tested these differences with a Friedman test, which was not significant ($\chi^2(2)=5.09$, $p=0.078$, Kendall's $W=0.19$~\cite{kendall1939}); Holm-corrected pairwise Wilcoxon tests likewise showed no significant pair, though full-auto versus mix-initiative had a large effect size (Cliff's $\delta=-0.51$~\cite{cliff1993}). We therefore interpret the monotonic increase in mean execution time not as a reliable speed difference, but as a tradeoff between oversight and efficiency, where greater user involvement incurs additional interaction time while enabling verification and intervention.}
+
+\hot{Task performance also did not differ significantly across expertise levels. Grouping participants into SciVis experts ($n=3$), domain experts ($n=4$), and non-experts ($n=5$), Kruskal-Wallis tests showed no significant group differences in task completion time ($H=0.92$, $p=0.63$) or exploration time ($H=0.28$, $p=0.87$), and accuracy on embedded domain-interpretation questions was uniformly high ($100\%$, $100\%$, and $95\%$ for the three groups). HiLSVA thus enables non-experts to achieve expert-comparable performance, and we observed no data hallucinations (fabricated values or non-existent fields) in the logged sessions.}
+
+Participants' autonomy choices in the final task further show that no single interaction style is universally optimal. After experiencing all three autonomy settings in the earlier tasks, participants were allowed to choose their preferred mode for the final combustion task: seven selected full-autonomous mode, two selected half-autonomous mode, and three selected mixed-initiative mode. Many participants preferred greater automation once they became familiar with the system, likely valuing efficiency for a task they felt the agent could handle reliably. At the same time, a notable subset of participants still preferred modes that preserved greater human control.
+
+{\bf Additional results.}
+Results on the post-study questionnaire and participant feedback are provided in Appendix~\ref{app:usr}.
+
+% \vspace{-0.05in}
+% \subsection{Quantitative Results on SciVisAgentBench}
+
+% As all user study tasks are drawn from \hot{SciVisAgentBench}, participants' visualization outputs generated with HiLSVA in the {\bf human-in-the-loop mode} are automatically evaluated using the benchmark's quantitative metrics, including operation correctness, pipeline completeness, action efficiency, and image-quality measures (PSNR, SSIM~\cite{wang2004ssim}, and LPIPS~\cite{zhang2018lpips}) against curated expert ground truths. These automatic evaluations provide an objective measure of how well participants, aided by HiLSVA, complete complex visualization tasks under mixed-initiative interaction.
+
+% To isolate the contribution of human involvement and mixed-initiative collaboration, we additionally evaluate HiLSVA in the {\bf fully autonomous mode}. In this setting, the system completes the same set of \hot{SciVisAgentBench} tasks without any human feedback, clarification, or intervention. By comparing (1) autonomous outcomes, (2) human-in-the-loop outcomes from the user study, and (3) baseline performance from existing agents such as ParaView-MCP and ChatVis, we can quantify the specific benefits introduced by human participation and by HiLSVA's adaptive planning, step editing, and provenance-aware workflow mechanisms. Differences in visualization accuracy, robustness, error recovery, and task success rates will provide a detailed quantitative assessment of when and how mixed-initiative SciVis agents outperform autonomous systems.

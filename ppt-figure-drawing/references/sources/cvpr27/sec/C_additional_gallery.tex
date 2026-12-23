@@ -1,0 +1,75 @@
+\section{Additional Visualizations}
+\label{app:additional_gallery}
+
+\subsection{Agentic Construction of VLTFDataset}
+\label{supp:agent_reasoning}
+
+% Match Sec. 4.2 terminology: Intent Planner, Intent Editor, TF Search Agent,
+% TF Reviewer, observation intent, candidate opacity curve, B-spline coefficients.
+These visualizations show agentic TF search as defined in \cref{sec:agentic_teachers},
+after the Intent Planner and Intent Editor have finalized the intent plan.
+\Cref{fig:dataset_agent_long_cases} shows multi-round decisions for different
+volumes. Each case follows a fixed observation intent, with
+one representative candidate per review round.
+\Cref{fig:dataset_agent_short_cases,fig:dataset_agent_short_cases_continued}
+show selected before-and-after examples across different observation intents.
+Rationales and feedback are condensed from recorded searches.
+
+Blue and purple cards show proposals and revisions by the same TF Search
+Agent. Renderings use opacity TFs decoded from the fitted B-spline
+coefficients, and pass labels report
+TF Reviewer decisions during search. Formal teacher admission follows
+the protocol in \cref{supp:data_construction_settings}.
+
+\input{figures/vltf_dataset_agent_traces}
+
+\subsection{Conditional TF Generation with VLTF}
+\label{supp:generative_model_visualizations}
+
+\Cref{fig:medical_training_gallery,fig:medical_training_gallery_continued,fig:scientific_training_gallery,fig:scientific_training_gallery_continued}
+show diverse medical CT and scientific training examples.
+Each panel shows an abbreviated observation intent, the first VLTF sample, its predicted
+opacity TF, and a scalar color bar.
+Cases are retrospectively selected for readability and diversity.
+Views, crops, and RGB maps are chosen for display.
+Scalars are normalized per volume, and opacity axes and display scales
+vary across panels.
+
+% Model-only galleries: diverse training cases, first candidate.
+% Predicted opacity is unchanged; RGB maps are display choices.
+% Medical v2: assets/medical-gallery-curation-20261029/provenance.json.
+% Scientific v1: /home/lqb7/project/pv-dataset-agent/vltf/runs/checks/
+% cvpr-gallery-two-pages-20261029/{index.html,provenance.json,verification.json}.
+% Each source PDF has two pages, each already arranged as a 4-by-4 grid.
+% Cap image height so the full grid and caption fit on one supplementary page.
+\begin{figure*}[p]
+    \centering
+    \includegraphics[page=1,width=\textwidth,height=0.91\textheight,keepaspectratio]{figures/medical-nn-train-gallery-2pages-4x4-v2.pdf}
+    \caption{\textbf{Medical CT training examples.}
+    Diverse anatomical structures and observation intents, shown with predicted opacity TFs.}
+    \label{fig:medical_training_gallery}
+\end{figure*}
+
+\begin{figure*}[p]
+    \centering
+    \includegraphics[page=2,width=\textwidth,height=0.91\textheight,keepaspectratio]{figures/medical-nn-train-gallery-2pages-4x4-v2.pdf}
+    \caption{\textbf{Medical CT training examples (continued).}
+    Diverse anatomical structures and observation intents, shown with predicted opacity TFs.}
+    \label{fig:medical_training_gallery_continued}
+\end{figure*}
+
+\begin{figure*}[p]
+    \centering
+    \includegraphics[page=1,width=\textwidth,height=0.91\textheight,keepaspectratio]{figures/scientific-nn-train-gallery-2pages-4x4-v1.pdf}
+    \caption{\textbf{Scientific-volume training examples.}
+    Diverse scalar fields and observation intents, shown with predicted opacity TFs.}
+    \label{fig:scientific_training_gallery}
+\end{figure*}
+
+\begin{figure*}[p]
+    \centering
+    \includegraphics[page=2,width=\textwidth,height=0.91\textheight,keepaspectratio]{figures/scientific-nn-train-gallery-2pages-4x4-v1.pdf}
+    \caption{\textbf{Scientific-volume training examples (continued).}
+    Diverse scalar fields and observation intents, shown with predicted opacity TFs.}
+    \label{fig:scientific_training_gallery_continued}
+\end{figure*}

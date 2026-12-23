@@ -1,0 +1,156 @@
+\section{Our Approach}
+
+\hot{We implement HiLSVA on top of Magentic-UI~\cite{mozannar2025magentic}, which provides the general mixed-initiative infrastructure used for planning, execution, and action approval. As illustrated in Figure~\ref{fig:overview}, HiLSVA extends this foundation with SciVis-specific capabilities, including specific agent designs, provenance-aware execution with human oversight, multimodal visualization control via MCP tool calls, generated scripts, and direct user interaction, sandboxed environments, and test-time adaptation via human feedback.} 
+This section details these design choices across mixed-initiative agentic architecture, mechanisms for human oversight and safe execution, LTT adaptation, and interactive interface design. \hot{Although the current implementation centers on ParaView, the architecture is designed to support multiple SciVis backends.} In Figure~\ref{fig:example_features}, we highlight the key mixed-initiative capabilities of HiLSVA.
+
+\begin{figure*}[htb]
+\centering
+\includegraphics[width=0.975\linewidth]{figs/example-features.pdf}
+\vspace{-0.1in}
+\caption{
+Key mixed-initiative capabilities of HiLSVA. The system supports (a) collaborative planning, (b) guarded execution, (c) stepwise rollback, (d) interactive user steering, (e) autonomy control, and (f) LTT adaptation through retrieval, reflection, and human feedback.
+}
+\label{fig:example_features}
+\vspace{-0.1in}
+\end{figure*}
+ 
+%\begin{figure}[htb]
+%\centering
+%\includegraphics[width=\columnwidth]{figs/example-features_column.pdf}
+%\vspace{-0.25in}
+%\caption{
+%Key mixed-initiative capabilities of HiLSVA. The system supports (a) collaborative planning, (b) guarded execution, (c) stepwise rollback, (d) interactive user steering, (e) autonomy control, and (f) LTT adaptation through retrieval, reflection, and human feedback.
+%}
+%\label{fig:example_features}
+%\end{figure}
+
+\vspace{-0.05in}
+\subsection{Mixed-Initiative Agentic Architecture}
+
+{\bf Multi-agentic system design and orchestration.}
+HiLSVA adopts a multi-agent architecture centered around a lead \textbf{orchestrator} that coordinates a set of specialized sub-agents. These include a \textbf{web surfer} for browser-based information seeking, a \textbf{code agent} for generating and executing Python and shell scripts to manipulate SciVis tools, a \textbf{file surfer} for file inspection and transformation, a \textbf{ParaView agent} that directly controls the ParaView GUI via an MCP server, and a \textbf{self-improving agent} that supports test-time learning through human feedback. \hot{These agents were selected to support backend-agnostic SciVis workflows. The orchestrator interprets user intent, constructs an explicit plan, assigns each step to an appropriate agent, tracks execution progress, and generates the final response to the user. The ParaView agent and code agent provide standard interfaces to visualization software, enabling the architecture to be extended to different backends, while the remaining agents extend the system with external information access and experience-driven adaptation.}
+
+The system follows a plan-first workflow. Upon receiving a task, the orchestrator synthesizes a stepwise plan, with each step assigned to a specific agent. Rather than relying on multi-turn dialogue for refinement, HiLSVA exposes the plan as an editable artifact. Users may reorder steps, add or remove actions, or modify step instructions before execution, enabling precise and low-effort control over the planning stage (Figure~\ref{fig:example_features}(a)). Execution begins only after the user approves the plan.
+%
+Once execution starts, HiLSVA operates in a mixed-initiative manner. At each step, the orchestrator monitors execution status, determines whether the step has been completed, and may revise instructions or trigger replanning when necessary. Before executing a step, the orchestrator may invoke the self-improving agent to retrieve relevant domain knowledge from an external knowledge base. After each step, the self-improving agent can reflect on outcomes and, when appropriate, solicit additional human guidance to refine subsequent actions. 
+%The design of the self-improving agent and its LTT mechanisms are detailed in Section~\ref{subsec:LTT}.
+
+{\bf Specialized visualization agents.}
+In our current implementation, HiLSVA runs ParaView~\cite{Ahrens2005ParaView} inside isolated Docker environments, ensuring reproducible and safe execution. \hot{We selected ParaView because it is one of the most comprehensive and widely adopted SciVis platforms, providing a rich set of visualization and analysis capabilities while uniquely supporting multiple interaction modalities on the same visualization instance, including MCP tool calls, generated Python scripts, and direct GUI manipulation by the user, enabling seamless handoff between human and agent control.}
+
+The \emph{code agent} in HiLSVA adopts techniques similar to ChatVis~\cite{peterka2025chatvis}, including structured prompt decomposition, retrieval-augmented generation (RAG) over documentation and code examples, and iterative error checking with feedback-driven refinement until executable visualization scripts are produced. This design enables robust generation and correction of SciVis code scripts that involve complex tool APIs.
+%
+To support reliable tool interaction, the \emph{ParaView agent} interfaces with the visualization engine via ParaView-MCP~\cite{liu2025paraview}. The MCP server provides a higher-level, function-oriented abstraction over ParaView’s Python API, enabling the agent to invoke visualization operations via parameterized function calls rather than low-level scripting.
+
+\hot{The architecture itself is backend-agnostic. Visualization tools are encapsulated within sandboxed containers and accessed through specialized agents. Consequently, other domain-specific visualization environments can be integrated without changing the overall system design. Examples include VMD~\cite{VMD1996} for molecular visualization, napari~\cite{napari2019} for bioimage visualization, and TTK~\cite{tierny2017topology} for topology analysis. If corresponding MCP servers or tool interfaces (e.g., GMX-VMD-MCP~\cite{egtai2025gmxvmdmcp}, BioImage-Agent~\cite{bioimage-agent}, TopoPilot~\cite{gorski2026topopilot}) are available, they can be incorporated as additional specialized agents within the existing framework.}
+
+\vspace{-0.05in}
+\subsection{Human Oversight, Provenance, and Safe Execution}
+
+{\bf Human-in-the-loop user proxy.}
+The user is treated as a first-class participant in the multi-agent team, and the orchestrator may delegate specific steps to the user as part of the shared execution process. During execution, HiLSVA supports mixed-initiative co-execution~\cite{mozannar2025magentic, feng2024cocoa, huq2025cowpilot}. Users may intervene at any time through natural-language instructions or direct interaction with the visualization environment, such as adjusting transfer functions or camera parameters when visual intent is difficult to specify in words. After intervention, users can return control to the agent, enabling fluid handoff between manual and automated execution (Figure~\ref{fig:example_features}(d)).
+%
+Initiative also flows in the opposite direction: when the orchestrator or a specialized agent detects ambiguity, deviation from the approved plan, or insufficient confidence to proceed, the system proactively queries the user for clarification. Moreover, HiLSVA enforces explicit user approval for critical or potentially irreversible actions, such as executing generated code or sensitive SciVis tool calls (Figure~\ref{fig:example_features}(b)). Users can also adjust the level of system autonomy, balancing agent autonomy and human intervention (Figure~\ref{fig:example_features}(e)).
+%\hot{Together, these mechanisms preserve human authority and accountability while retaining the efficiency benefits of agentic automation.}
+
+
+\textbf{Stepwise control and provenance tracking.}
+Reproducibility and accountability are fundamental requirements in scientific research and are closely tied to provenance~\cite{freire2008provenancesurvey}. Provenance provides a structured record of how results are produced, enabling interpretation, verification, and reuse of computational workflows. Prior work in visualization and data analysis has demonstrated the value of provenance for supporting sensemaking, reflection, and responsible system behavior~\cite{bavoil2005vis, werder2022tmis, narechania2025tvcg}.
+
+HiLSVA provides fine-grained, stepwise control through an explicit workflow representation, allowing users to revisit and revise their analysis as it unfolds. For each execution step, the system records both {\em prospective} provenance (the planned
+sequence of actions) and {\em retrospective} provenance (the executed actions, software states, and visualization outputs). Users can select any prior step to restore the corresponding state, modify the remaining plan from there, and continue execution along the updated workflow plan (Figure~\ref{fig:example_features}(c)).
+%
+In addition to tracking individual executions, HiLSVA supports storing and reusing complete workflow plans. After a task is completed, users may choose to save the validated plan along with its associated execution provenance. Saved plans can be replayed on the original task, used as guidance for new tasks, or automatically retrieved by the orchestrator.
+
+\hot{Unlike plan-level retrieval, this workflow reuse is stateful. Users can restore an arbitrary step within a saved workflow together with the corresponding visualization software state, inspect intermediate results, branch from that point, and continue execution with revised instructions. This enables provenance-aware reuse and refinement of entire SciVis workflows rather than only reusing planning artifacts.}
+%\hot{By coupling stepwise execution with persistent provenance, HiLSVA enables iterative refinement, workflow reuse, and transparent human–agent collaboration.}
+
+% The system provides a tree-structured workflow provenance interface that records branching trajectories and supports revisiting earlier states of the visualization pipeline. For a given instruction, HiLSVA may generate multiple alternative trajectories (such as distinct transfer-function configurations or rendering strategies) that users may explore and select among. This provenance-aware design supports iterative refinement, a hallmark of scientific analysis.
+
+\textbf{Sandboxed execution environments.}
+HiLSVA employs plug-and-play sandboxed execution to ensure safety and reproducibility. Each dialogue session runs within its own isolated Docker environment for the visualization engine (i.e., ParaView), code execution, web browsing, and file access. These containers share a controlled workspace mapped to the local file system, enabling coordinated interaction among agents while preventing unintended side effects across sessions.
+%
+HiLSVA also supports parallel execution of multiple tasks, allowing users to safely experiment with different settings without compromising the host system. Users can switch between active sessions, each backed by an independent ParaView Docker instance, with a session status indicator that indicates whether user input is required.
+
+\vspace{-0.05in}
+\subsection{LTT with Human-in-the-Loop Feedback}
+\label{subsec:LTT}
+
+LTT refers to a model's ability to adapt its behavior during inference after deployment. For LLMs, common LTT mechanisms include in-context or few-shot learning~\cite{brown2020nips, dong2024emnlp}, RAG~\cite{lewis2020nips}, and, more recently, test-time fine-tuning~\cite{hubotter2024efficiently}. In the context of agentic systems, self-learning agents aim to improve autonomously through interaction with their environment~\cite{sun2025seagent, fang2025comprehensive}. HiLSVA builds on this line of work by explicitly incorporating humans into the test-time learning loop~\cite{he2025enabling}, enabling agents to adapt through structured self-reflection and targeted human feedback during task execution (Figure~\ref{fig:example_features}(f)).
+
+{\bf Problem formulation.}
+HiLSVA follows a plan-first-then-execute workflow. For a given task, the agent team executes a sequence of steps
+$\mathcal{S} = (s_1, s_2, \ldots, s_N)$,
+where each step corresponds to a dynamically evolving environment
+$\mathcal{E} = (e_1, e_2, \ldots, e_N)$.
+To complete step $s_i$, the agents perform a sequence of actions $a_i \in \mathcal{A}$. The environment state $e_i$ includes the visualization engine state, auxiliary tool states, intermediate files, and relevant knowledge retrieved from an external repository. To operate effectively in this changing environment, the agent team maintains an internal state $\Theta$ and receives guidance from a human user $\mathcal{H}$ within a predefined interaction budget $B$.
+
+{\bf LTT.}
+During execution of step $s_i$, the agent team maintains an internal state $\theta_i \in \Theta$ and follows a decision policy
+$\pi : \mathcal{E} \times \Theta \rightarrow \mathcal{A}$,
+which produces actions $a_i = \pi(e_i, \theta_i)$. We model LTT as an update of the internal state after each step
+%\begin{equation}
+$\theta_{i+1} = f(\theta_i, e_i, a_i, r_i; q_i, h_i)$,
+%\end{equation}
+where $r_i$ denotes the agent’s self-reflection after completing step $s_i$, $q_i$ is a clarification query posed to the user, and $h_i$ is the corresponding human feedback.
+
+{\bf Knowledge updating with human feedback.}
+In HiLSVA, the internal state of the agent team is instantiated as a vector-based knowledge repository $R_i$, i.e., $\theta_i \approx R_i$. Each knowledge item is represented by a natural language caption and indexed using a BERT-based embedding of that caption. The initial repository $R_1$ is seeded with general SciVis knowledge, and is incrementally augmented with insights derived from prior task executions and human feedback.
+
+Before executing step $s_i$, relevant knowledge items are retrieved from $R_i$ and incorporated into the environment state $e_i$ to guide agent actions. Retrieval is based on a composite score defined as
+%\begin{equation}
+$\text{score} = w_{\text{valid}} \cdot s_{\text{semantic}} \cdot  s_{\text{confidence}} \cdot s_{\text{recency}}$,
+%\end{equation}
+where $w_{\text{valid}} \in \{0,1\}$ denotes a validity weight indicating whether an item is considered outdated, $s_{\text{semantic}}$ is the cosine similarity between the BERT embedding of the step description for $s_i$ and the embedding of the knowledge caption, and $s_{\text{confidence}} \in [0,1]$ reflects the reliability of the knowledge item.
+%Knowledge derived from human feedback is assigned a confidence score of $1$, while insights obtained through self-reflection receive graded confidence scores \hot{who grades?}.
+Knowledge derived from human feedback is assigned a confidence score of $1$, while insights obtained through self-reflection receive confidence scores graded by the self-improving agent based on its assessment of action reliability and execution outcomes.
+%
+The recency score is defined as an exponential decay,
+$s_{\text{recency}} = \exp(-\lambda \cdot \Delta t)$,
+where $\Delta t$ is the normalized time since the item's last validation and $\lambda$ is a decay rate. Certain foundational knowledge items (e.g., core SciVis principles) are marked as non-expiring and assigned a recency score of $1$.
+
+After executing step $s_i$, the self-improving agent performs a self-reflection to assess execution quality, assigns a confidence score, and summarizes any ambiguities requiring clarification as a query $q_i$. 
+%Each query incurs a cost $c(q_i) > 0$, set to $1$ in our experiments \hot{all queries have the same cost?}.
+Each query incurs a cost $c(q_i) > 0$, set uniformly to $1$ in our experiments for simplicity. In principle, different query types could be assigned different costs depending on their cognitive or interaction burden.
+If the confidence score falls below a predefined threshold and the accumulated cost satisfies $\sum_{j=1}^{i} c(q_j) \le B$, the agent requests human feedback $h_i = \mathcal{H}(e_i, a_i, q_i)$.
+The knowledge repository is then updated according to
+%\begin{equation}
+$R_{i+1} = g(R_i, r_i, q_i, h_i)$,
+%\end{equation}
+where the update function $g$ constitutes the core of the LTT function $f$. $g$ stores both self-reflection summaries and human feedback as new knowledge items, along with associated metadata including timestamps, confidence scores, and LLM-generated captions. These metadata are subsequently used to support informed retrieval in future steps.
+
+
+{\bf Self-improving agent and user expertise.}
+%\pin{LTT with human feedback is implemented in HiLSVA as a dedicated self-improving agent that observes all actions and environment states, performs confidence assessment and self-reflection after each execution step, and decides whether to request human input.}
+\hot{LTT with human feedback in HiLSVA is implemented via retrieval-based adaptation rather than model weight updates or architectural changes. A dedicated self-improving agent observes all actions and environment states, performs confidence assessment and self-reflection after each execution step, and decides whether to request human input. Validated insights and self-reflections are stored as natural-language knowledge items associated with confidence and recency scores. These knowledge items are retrieved to enable adaptation through accumulated experience and human feedback.}
+This mechanism can be disabled to support ablation studies that quantify its impact on task performance. HiLSVA is designed to collaborate with users of varying expertise levels, including non-experts, domain experts, and SciVis experts; accordingly, our evaluation examines how user expertise influences interaction patterns, collaboration dynamics, and outcome quality.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=1.0\linewidth]{figs/interface.pdf}
+\vspace{-0.2in}
+\caption{
+Overview of the HiLSVA interface. 
+(a) \emph{Mixed-initiative chat widget} for natural language planning, step refinement, and uncertainty prompts. 
+(b) \emph{Workflow monitor panel} that displays execution progress and step status, and supports clickable state transitions for returning to prior steps.
+(c) \emph{Real-time visualization engine} and \emph{web browser}, where the agent's actions and user interventions directly operate on the ParaView rendering environment. 
+(d) \emph{Plan gallery} and \emph{knowledge base} that accumulate validated workflows and learned experience to support provenance-aware reuse and LTT adaptation.
+}
+\label{fig:GUI}
+\vspace{-0.1in}
+\end{figure}
+
+%Some examples of these features are shown in Figure~\ref{fig:example_features}. 
+%
+
+\vspace{-0.05in}
+\subsection{Interactive Interface}
+
+HiLSVA provides an interface that tightly couples planning, execution, and visualization. The interface consists of three primary components: a {\em mixed-initiative chat widget} for natural-language interaction, a {\em workflow monitor panel} for tracking execution progress and provenance, and a {\em real-time visualization engine} and a {\em web browser}. As shown in Figure~\ref{fig:GUI}, these components operate in synchrony to support collaborative SciVis workflows.
+%
+The mixed-initiative chat widget serves as the primary interaction channel for user–agent interaction. Through chat, users can specify tasks, inspect and edit execution plans, approve or reject actions, review generated code, and provide feedback in response to agent self-reflection.
+The workflow monitor panel exposes the current execution state as a stepwise process. Users can inspect progress, undo completed steps, and return to prior states using the recorded provenance.
+In parallel, the visualization engine and the web browser update in real time as agents interact with external tools. Users may intervene directly by taking control of the GUI at any point, then seamlessly resume automated execution.
+%\hot{This design enables fluid transitions between high-level intent specification and low-level intervention.}
+%
+In addition to these core components, HiLSVA includes a {\em plan gallery} and a {\em knowledge base} that present previously saved workflows, accumulated knowledge, and their associated provenance, as well as a {\em session monitor sidebar} that allows users to manage multiple concurrent task sessions and view their execution status.

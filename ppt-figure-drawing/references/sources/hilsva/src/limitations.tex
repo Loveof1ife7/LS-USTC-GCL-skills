@@ -1,0 +1,15 @@
+\section{Limitations and Future Work}
+
+While HiLSVA presents a novel way to human-in-the-loop SciVis, several limitations remain. First, reliance on external LLM APIs introduces latency, despite partial mitigation through parallel execution in different virtual environments. Second, although LTT and a dynamic knowledge base enable adaptation, performance remains dependent on the quality of user feedback. In specialized scientific domains, relevant knowledge is often tacit or difficult to express in natural language, limiting effective learning. Incorporating curated domain-specific knowledge could further support complex workflows such as feature extraction.
+\hot{We also note that HiLSVA's adaptation is retrieval-based, which accumulates and reuses structured knowledge rather than improving the model, and our study does not isolate its gains from those attributable to increased human involvement. Stronger
+self-improvement could come from self-evolving agents that discover new designs~\cite{hu2025adas}, edit their own code~\cite{robeyns2025sica}, or harness-level optimization~\cite{lee2026metaharness}, which we leave to future work.}
+\hot{Finally, our user study ($N=12$) is powered to detect large within-subject effects but not fine-grained between-group or interaction effects; expertise-stratified and interaction results are therefore descriptive and indicative. Larger-scale, longitudinal studies with domain scientists are needed to confirm these patterns.}
+
+Future work will extend HiLSVA along three directions. 
+%
+\hot{First, while the current implementation focuses on ParaView because it provides a rich set of SciVis capabilities and supports MCP tool calls, generated scripts, and direct GUI manipulation within a shared visualization session, the overall architecture is backend-agnostic. We plan to integrate additional visualization and analysis tools to improve generality, including domains such as molecular dynamics, astrophysics, fluid simulation, and bioimage processing.} 
+%
+Second, we aim to enhance learning through better uncertainty modeling, multimodal grounding, and long-term personalization. Prior work highlights the importance of uncertainty-aware interaction in human–agent communication~\cite{bansal2019updates, bansal2024challenges}, as well as the role of multimodal human feedback in disambiguating user intent~\cite{li2024mug, yang2025spark}.
+%
+%\pin{Third, we envision extending HiLSVA toward human–AI collaborative scientific analysis, including online deployment for open use by non-experts and support for collaborative multi-user environments, enabled by its fully containerized design in isolated Docker environments.}
+\hot{Third, we will expand support for non-expert users through recommendation-based analysis assistance, collaborative multi-user environments, and online deployment. By leveraging prior workflows, domain knowledge, and retrieved examples, HiLSVA could proactively suggest candidate analysis strategies with explanations and expected outcomes, allowing users to select and refine appropriate workflows.}

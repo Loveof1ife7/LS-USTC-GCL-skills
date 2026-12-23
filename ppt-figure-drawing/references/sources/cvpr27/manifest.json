@@ -1,0 +1,458 @@
+{
+  "snapshot_date": "2026-11-17",
+  "project_root": "/home/lqb7/project/overleaf/CVPR27",
+  "project_git_head": "569b2ceb0c705176a32c36e2b626193c837d96f3",
+  "numbering_source": {
+    "path": "build/latex/main.aux",
+    "sha256": "dbcea13529e9f4090e3440f4593d619b21e4d5caab2f47b8b62c29e278cbc3c0"
+  },
+  "policy": "Original PDF/PPTX/SVG bytes preserved. New PNG previews rendered from the copied PDFs at 2x; the previously archived Fig.4 preview retained. Multi-page PDFs and PPTX files are shared; page/slide numbers are one-based. Existing historical snapshots retained.",
+  "figures": [
+    {
+      "number": 1,
+      "category": "teaser",
+      "latex_label": "fig:teaser",
+      "caption_source": "figures/teaser.tex",
+      "preview": "assets/teaser/cvpr27/fig01-teaser-v22.png",
+      "preview_sha256": "0ceb2581c287c0638226ac5498360795e66ea22372aad31acf5c6c0fe62b41a7",
+      "files": {
+        "pdf": {
+          "source": "figures/vltf-teaser-panels-abcd-v22.pdf",
+          "asset": "assets/teaser/cvpr27/fig01-teaser-v22.pdf",
+          "sha256": "5f977c3eea898e91e594871bbb7601a11dc71ef54ebce1225da0c0e3217ddb8f",
+          "bytes": 7944343
+        },
+        "pptx": {
+          "source": "assets/vltf-teaser-panels-abcd-v22.pptx",
+          "asset": "assets/teaser/cvpr27/fig01-teaser-v22.pptx",
+          "sha256": "6b5a16ce2a686c88f4cf599e910df433a10ad635f260c74a151f5fce6699bdc8",
+          "bytes": 6358308,
+          "slide": 1
+        }
+      },
+      "pdf": {
+        "page_count": 1,
+        "page": 1,
+        "size_pt": [
+          495.0,
+          212.0
+        ],
+        "fonts": [
+          "BAAAAA+TimesNewRomanPS-BoldMT",
+          "CAAAAA+TimesNewRomanPSMT"
+        ],
+        "text_characters": 313,
+        "vector_paths": 57
+      }
+    },
+    {
+      "number": 2,
+      "category": "meth",
+      "latex_label": "fig:method_overview",
+      "caption_source": "figures/framework_overview_float.tex",
+      "preview": "assets/meth/cvpr27/fig02-method-v20.png",
+      "preview_sha256": "0afc521eb3f61f0414f8b60931c1883b07356d1b4cb0bd43e62eaf9472482a6e",
+      "files": {
+        "pdf": {
+          "source": "figures/Q3_ice_blue_fusion_v20.pdf",
+          "asset": "assets/meth/cvpr27/fig02-method-v20.pdf",
+          "sha256": "23a9d5b306094a256b69892762bc061b307b3a3f47fee091d81f28a580734873",
+          "bytes": 228782
+        },
+        "pptx": {
+          "source": "assets/Q3_ice_blue_fusion_v20.pptx",
+          "asset": "assets/meth/cvpr27/fig02-method-v20.pptx",
+          "sha256": "869808b04edd5befa027c0395225f44f1b7377d84b9a32b9511fea42bb506ab1",
+          "bytes": 161036,
+          "slide": 1
+        }
+      },
+      "pdf": {
+        "page_count": 1,
+        "page": 1,
+        "size_pt": [
+          886.989,
+          443.509
+        ],
+        "fonts": [
+          "BAAAAA+TimesNewRomanPS-BoldMT",
+          "CAAAAA+TimesNewRomanPSMT",
+          "DAAAAA+TimesNewRomanPS-ItalicMT",
+          "EAAAAA+TimesNewRomanPS-BoldItalicMT",
+          "FAAAAA+CambriaMath",
+          "GAAAAA+Cambria"
+        ],
+        "text_characters": 1218,
+        "vector_paths": 395
+      }
+    },
+    {
+      "number": 3,
+      "category": "exp",
+      "latex_label": "fig:medical_ct_qualitative",
+      "caption_source": "figures/medical_qualitative.tex",
+      "preview": "assets/exp/cvpr27/fig03-medical-qualitative-test.png",
+      "preview_sha256": "2ca4276ccf1c7c3ce70fff2b86632a6505c10d38f9453f5610b59d8abcde864f",
+      "files": {
+        "pdf": {
+          "source": "figures/medical-qualitative-no-examples-label.pdf",
+          "asset": "assets/exp/cvpr27/fig03-medical-qualitative-test.pdf",
+          "sha256": "bae8722f53ea713f8e637ee7104c1fedd9376389975537ed90d0c502ed96609f",
+          "bytes": 10105795
+        }
+      },
+      "pdf": {
+        "page_count": 1,
+        "page": 1,
+        "size_pt": [
+          597.6,
+          495.0
+        ],
+        "fonts": [
+          "GRLDSX+TimesNewRomanPS-BoldMT",
+          "HKFDLY+TimesNewRomanPSMT"
+        ],
+        "text_characters": 1596,
+        "vector_paths": 140
+      }
+    },
+    {
+      "number": 4,
+      "category": "exp",
+      "latex_label": "fig:scientific_multi_intent",
+      "caption_source": "figures/scientific_qualitative.tex",
+      "preview": "assets/exp/cvpr27/fig04-scientific-qualitative.png",
+      "preview_sha256": "00e3f18ca3309793c2ede32d759b8a2fbdedf3cb6fdd962d7babc72e2549cf7b",
+      "files": {
+        "pdf": {
+          "source": "figures/scientific-layout-2x5.pdf",
+          "asset": "assets/exp/cvpr27/fig04-scientific-qualitative.pdf",
+          "sha256": "37ba207d65d43b1eaed11de9a36f5b4f6e28b81ed9e88342a6f984c79638062c",
+          "bytes": 2361649
+        },
+        "pptx": {
+          "source": "assets/scientific-layout-2x5.pptx",
+          "asset": "assets/exp/cvpr27/fig04-scientific-qualitative.pptx",
+          "sha256": "8d8b632c2774d359e1835349b44ca2b5d4059c7cb129e89d43263cde9aed8d05",
+          "bytes": 1568289,
+          "slide": 1
+        }
+      },
+      "pdf": {
+        "page_count": 1,
+        "page": 1,
+        "size_pt": [
+          495.0,
+          296.0
+        ],
+        "fonts": [
+          "BAAAAA+TimesNewRomanPS-BoldMT",
+          "CAAAAA+TimesNewRomanPSMT",
+          "DAAAAA+TimesNewRomanPS-ItalicMT"
+        ],
+        "text_characters": 559,
+        "vector_paths": 51
+      }
+    },
+    {
+      "number": 7,
+      "category": "gallery",
+      "latex_label": "fig:dataset_agent_short_cases",
+      "caption_source": "figures/vltf_dataset_agent_traces.tex",
+      "preview": "assets/gallery/cvpr27/fig07-agent-refinement.png",
+      "preview_sha256": "568d0391d287b88326e5217a126ef3b9883ad56d9127c8d8f5f07c7498cf5394",
+      "files": {
+        "pdf": {
+          "source": "figures/vltf-dataset-agent-cases-three-pages.pdf",
+          "asset": "assets/gallery/cvpr27/fig07-09-agent-construction.pdf",
+          "sha256": "6135c75625bdb141b2a9103c001758fcea4aeb570a39e7c76eb8438af633fb04",
+          "bytes": 19860227
+        },
+        "pptx": {
+          "source": "assets/supp-agent-final/vltf-dataset-agent-cases-three-pages.pptx",
+          "asset": "assets/gallery/cvpr27/fig07-09-agent-construction.pptx",
+          "sha256": "738565ffbd0f69bc6a389b2f30ed2d7b17bea738a09dcea18f78f82a9c7cf180",
+          "bytes": 13272844,
+          "slide": 1
+        }
+      },
+      "pdf": {
+        "page_count": 3,
+        "page": 1,
+        "size_pt": [
+          507.0,
+          602.0
+        ],
+        "fonts": [
+          "BAAAAA+TimesNewRomanPS-BoldMT",
+          "CAAAAA+TimesNewRomanPSMT"
+        ],
+        "text_characters": 2142,
+        "vector_paths": 110
+      }
+    },
+    {
+      "number": 8,
+      "category": "gallery",
+      "latex_label": "fig:dataset_agent_short_cases_continued",
+      "caption_source": "figures/vltf_dataset_agent_traces.tex",
+      "preview": "assets/gallery/cvpr27/fig08-agent-refinement-continued.png",
+      "preview_sha256": "e24197a3201469976fc98a2d52e7151ae9c503f2d596edfeb8099aac85865fa0",
+      "files": {
+        "pdf": {
+          "source": "figures/vltf-dataset-agent-cases-three-pages.pdf",
+          "asset": "assets/gallery/cvpr27/fig07-09-agent-construction.pdf",
+          "sha256": "6135c75625bdb141b2a9103c001758fcea4aeb570a39e7c76eb8438af633fb04",
+          "bytes": 19860227
+        },
+        "pptx": {
+          "source": "assets/supp-agent-final/vltf-dataset-agent-cases-three-pages.pptx",
+          "asset": "assets/gallery/cvpr27/fig07-09-agent-construction.pptx",
+          "sha256": "738565ffbd0f69bc6a389b2f30ed2d7b17bea738a09dcea18f78f82a9c7cf180",
+          "bytes": 13272844,
+          "slide": 2
+        }
+      },
+      "pdf": {
+        "page_count": 3,
+        "page": 2,
+        "size_pt": [
+          507.0,
+          602.0
+        ],
+        "fonts": [
+          "BAAAAA+TimesNewRomanPS-BoldMT",
+          "CAAAAA+TimesNewRomanPSMT"
+        ],
+        "text_characters": 2282,
+        "vector_paths": 110
+      }
+    },
+    {
+      "number": 9,
+      "category": "gallery",
+      "latex_label": "fig:dataset_agent_long_cases",
+      "caption_source": "figures/vltf_dataset_agent_traces.tex",
+      "preview": "assets/gallery/cvpr27/fig09-agent-decision-traces.png",
+      "preview_sha256": "6d0dbe3c1d0a56ce5fcbf30de47d709414133396a56ee882ec268e594e46d38d",
+      "files": {
+        "pdf": {
+          "source": "figures/vltf-dataset-agent-cases-three-pages.pdf",
+          "asset": "assets/gallery/cvpr27/fig07-09-agent-construction.pdf",
+          "sha256": "6135c75625bdb141b2a9103c001758fcea4aeb570a39e7c76eb8438af633fb04",
+          "bytes": 19860227
+        },
+        "pptx": {
+          "source": "assets/supp-agent-final/vltf-dataset-agent-cases-three-pages.pptx",
+          "asset": "assets/gallery/cvpr27/fig07-09-agent-construction.pptx",
+          "sha256": "738565ffbd0f69bc6a389b2f30ed2d7b17bea738a09dcea18f78f82a9c7cf180",
+          "bytes": 13272844,
+          "slide": 3
+        }
+      },
+      "pdf": {
+        "page_count": 3,
+        "page": 3,
+        "size_pt": [
+          507.0,
+          609.987
+        ],
+        "fonts": [
+          "BAAAAA+TimesNewRomanPS-BoldMT",
+          "CAAAAA+TimesNewRomanPSMT"
+        ],
+        "text_characters": 2288,
+        "vector_paths": 144
+      }
+    },
+    {
+      "number": 10,
+      "category": "gallery",
+      "latex_label": "fig:medical_training_gallery",
+      "caption_source": "sec/C_additional_gallery.tex",
+      "preview": "assets/gallery/cvpr27/fig10-medical-training-gallery.png",
+      "preview_sha256": "e76810b5c2bedb222c9b272ac682b4d3ab3f561ab34d29962364b66c3e1be09c",
+      "files": {
+        "pdf": {
+          "source": "figures/medical-nn-train-gallery-2pages-4x4-v2.pdf",
+          "asset": "assets/gallery/cvpr27/fig10-11-medical-training-gallery.pdf",
+          "sha256": "608d88af715e0cb42b9610d065f315ff276c1363474193bb870a8a930f0a8ab3",
+          "bytes": 2974335
+        },
+        "svg": {
+          "source": "assets/medical-gallery-curation-20261029/medical-nn-train-gallery-page1-4x4-v2.svg",
+          "asset": "assets/gallery/cvpr27/fig10-medical-training-gallery.svg",
+          "sha256": "501a8b69db9c8ee6438df16050954966d4c4aea3f90503068bd3405965f0bd73",
+          "bytes": 2685598
+        }
+      },
+      "pdf": {
+        "page_count": 2,
+        "page": 1,
+        "size_pt": [
+          495.0,
+          590.0
+        ],
+        "fonts": [
+          "BJECJU+TimesNewRomanPSMT",
+          "BNMADE+TimesNewRomanPSMT",
+          "FTTTCA+TimesNewRomanPS-BoldMT",
+          "VTKEJN+TimesNewRomanPS-BoldMT"
+        ],
+        "text_characters": 1384,
+        "vector_paths": 128
+      }
+    },
+    {
+      "number": 11,
+      "category": "gallery",
+      "latex_label": "fig:medical_training_gallery_continued",
+      "caption_source": "sec/C_additional_gallery.tex",
+      "preview": "assets/gallery/cvpr27/fig11-medical-training-gallery-continued.png",
+      "preview_sha256": "178f23a162286840a91e17fbf948e6318fa6187f7fb42aec550b28dbe603fbe3",
+      "files": {
+        "pdf": {
+          "source": "figures/medical-nn-train-gallery-2pages-4x4-v2.pdf",
+          "asset": "assets/gallery/cvpr27/fig10-11-medical-training-gallery.pdf",
+          "sha256": "608d88af715e0cb42b9610d065f315ff276c1363474193bb870a8a930f0a8ab3",
+          "bytes": 2974335
+        },
+        "svg": {
+          "source": "assets/medical-gallery-curation-20261029/medical-nn-train-gallery-page2-4x4-v2.svg",
+          "asset": "assets/gallery/cvpr27/fig11-medical-training-gallery-continued.svg",
+          "sha256": "af7fb2b94f305c2ea8e62747caf97b8b59ebda76d286f5628b0c2e2dffa082f0",
+          "bytes": 2562004
+        }
+      },
+      "pdf": {
+        "page_count": 2,
+        "page": 2,
+        "size_pt": [
+          495.0,
+          590.0
+        ],
+        "fonts": [
+          "BJECJU+TimesNewRomanPSMT",
+          "EGYFGI+TimesNewRomanPS-BoldMT",
+          "PXYNWR+TimesNewRomanPSMT"
+        ],
+        "text_characters": 1464,
+        "vector_paths": 128
+      }
+    },
+    {
+      "number": 12,
+      "category": "gallery",
+      "latex_label": "fig:scientific_training_gallery",
+      "caption_source": "sec/C_additional_gallery.tex",
+      "preview": "assets/gallery/cvpr27/fig12-scientific-training-gallery.png",
+      "preview_sha256": "266824ece54c2341846c71f2f147605fa5e437bded336f42e34ca9c18c0a9502",
+      "files": {
+        "pdf": {
+          "source": "figures/scientific-nn-train-gallery-2pages-4x4-v1.pdf",
+          "asset": "assets/gallery/cvpr27/fig12-13-scientific-training-gallery.pdf",
+          "sha256": "dc9f4dcdd44af5a7023b686bf2fabcd764751eefb03b87030328c0c907334493",
+          "bytes": 2718399
+        },
+        "svg": {
+          "source": "assets/scientific-gallery-sources-20261109/scientific-nn-train-gallery-page1-4x4-v1.svg",
+          "asset": "assets/gallery/cvpr27/fig12-scientific-training-gallery.svg",
+          "sha256": "f04b1413d989292667686539dbb5ef84fdeaaece9ae12745b4d05bec86ebc038",
+          "bytes": 2574345
+        }
+      },
+      "pdf": {
+        "page_count": 2,
+        "page": 1,
+        "size_pt": [
+          495.0,
+          590.0
+        ],
+        "fonts": [
+          "BSZFKY+TimesNewRomanPSMT",
+          "DZSFXI+TimesNewRomanPSMT",
+          "EKCEAG+TimesNewRomanPS-BoldMT",
+          "VTKEJN+TimesNewRomanPS-BoldMT"
+        ],
+        "text_characters": 1223,
+        "vector_paths": 128
+      }
+    },
+    {
+      "number": 13,
+      "category": "gallery",
+      "latex_label": "fig:scientific_training_gallery_continued",
+      "caption_source": "sec/C_additional_gallery.tex",
+      "preview": "assets/gallery/cvpr27/fig13-scientific-training-gallery-continued.png",
+      "preview_sha256": "19467cc9d5c9a4117f3e246c2857c94eec892f9f4e90c5361caf3058cb999a76",
+      "files": {
+        "pdf": {
+          "source": "figures/scientific-nn-train-gallery-2pages-4x4-v1.pdf",
+          "asset": "assets/gallery/cvpr27/fig12-13-scientific-training-gallery.pdf",
+          "sha256": "dc9f4dcdd44af5a7023b686bf2fabcd764751eefb03b87030328c0c907334493",
+          "bytes": 2718399
+        },
+        "svg": {
+          "source": "assets/scientific-gallery-sources-20261109/scientific-nn-train-gallery-page2-4x4-v1.svg",
+          "asset": "assets/gallery/cvpr27/fig13-scientific-training-gallery-continued.svg",
+          "sha256": "0da3e3eab1703f48ca6f89df7539b774df921bee1c07ba323dbe158a44212871",
+          "bytes": 2290337
+        }
+      },
+      "pdf": {
+        "page_count": 2,
+        "page": 2,
+        "size_pt": [
+          495.0,
+          590.0
+        ],
+        "fonts": [
+          "BSZFKY+TimesNewRomanPSMT",
+          "CGTGBY+TimesNewRomanPSMT",
+          "GYTPKA+TimesNewRomanPS-BoldMT",
+          "VTKEJN+TimesNewRomanPS-BoldMT"
+        ],
+        "text_characters": 1252,
+        "vector_paths": 128
+      }
+    }
+  ],
+  "caption_sources": [
+    {
+      "source": "figures/teaser.tex",
+      "asset": "references/sources/cvpr27/figures/teaser.tex",
+      "sha256": "81ee897887f5c048d6f84f47cdf51daef76c6c541162bfaf8e7364febc87cd52",
+      "bytes": 1372
+    },
+    {
+      "source": "figures/framework_overview_float.tex",
+      "asset": "references/sources/cvpr27/figures/framework_overview_float.tex",
+      "sha256": "389ab6a15864a9cdf3b29477dd42091b74abac4078f0f02b5b2e8e547fc5f53d",
+      "bytes": 1038
+    },
+    {
+      "source": "figures/medical_qualitative.tex",
+      "asset": "references/sources/cvpr27/figures/medical_qualitative.tex",
+      "sha256": "e92151b69edaee3185849c94a748999902889f7249bb14ff5271add72bc81e23",
+      "bytes": 1094
+    },
+    {
+      "source": "figures/scientific_qualitative.tex",
+      "asset": "references/sources/cvpr27/figures/scientific_qualitative.tex",
+      "sha256": "e083347f5f3c73b6f3e03017657e73790a498c4386efd63f20ef697180301464",
+      "bytes": 688
+    },
+    {
+      "source": "figures/vltf_dataset_agent_traces.tex",
+      "asset": "references/sources/cvpr27/figures/vltf_dataset_agent_traces.tex",
+      "sha256": "c8e7a41165d03a4bda90860e9a5315e0e7024fde98ca7ad10a0c910a62d7707d",
+      "bytes": 1569
+    },
+    {
+      "source": "sec/C_additional_gallery.tex",
+      "asset": "references/sources/cvpr27/sec/C_additional_gallery.tex",
+      "sha256": "ea7488868c004de9c5f2fd2fc106b9a344236fddf6b037889198bf033a44c9af",
+      "bytes": 3907
+    }
+  ]
+}
