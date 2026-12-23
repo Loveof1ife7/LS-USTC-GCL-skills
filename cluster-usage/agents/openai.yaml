@@ -1,0 +1,3 @@
+interface:
+  display_name: "cluster-usage"
+  short_description: "每次先选择 hanhai 或 login01，再通过 SSH 查询资源、传输文件和管理 Slurm 作业"

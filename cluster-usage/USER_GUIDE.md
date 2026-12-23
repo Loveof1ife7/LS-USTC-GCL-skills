@@ -1,5 +1,7 @@
 # hanhai A100 集群使用指南
 
+每次调用 `$cluster-usage` 时，先选择 `hanhai` 或 `login01`。下文适用于 `hanhai`。选择 `login01` 时请按 [login01 登录与 Slurm 规则](references/login01.md) 操作，SSH 私钥每 12 小时需要更新一次。
+
 这份指南供你日常查阅：你在本地完成登录，之后可以自己运行命令，也可以让本地 Codex 通过 SSH 帮你操作集群。Codex 和 VPN 都运行在本地，代码和计算任务在 hanhai 上执行。
 
 当前环境：本地 WSL 发行版为 `Ubuntu`，用户为 `lqb7`；`ssh hanhai` 对应 `liqibiao@211.86.151.113`，已确认远程主目录为 `/home/caiyouchenggroup/liqibiao`。
@@ -51,7 +53,7 @@ tmux new -As main
 
 按 `Ctrl-b`，再按 `d` 分离会话；重新登录后运行同一命令可尝试恢复。tmux 保留远程终端，SSH 复用保留认证连接，tmux 不分配 GPU。
 
-可以对 Codex 说：`$hanhai-cluster 检查连接是否可用。`
+可以对 Codex 说：`$cluster-usage 检查连接是否可用。`
 
 ## 2. 查看远程文件与日志
 
@@ -83,7 +85,7 @@ ssh -o BatchMode=yes hanhai 'tail -f /home/caiyouchenggroup/liqibiao/YOUR_PROJEC
 
 按 `Ctrl-c` 停止跟踪，只结束这次查看，不取消训练。
 
-可以对 Codex 说：`$hanhai-cluster 查看指定日志最后 200 行，分析报错原因。`
+可以对 Codex 说：`$cluster-usage 查看指定日志最后 200 行，分析报错原因。`
 
 ## 3. 写入文件与上传代码
 
@@ -107,7 +109,7 @@ ssh -o BatchMode=yes hanhai 'cat > /home/caiyouchenggroup/liqibiao/YOUR_PROJECT/
 ssh -o BatchMode=yes hanhai 'cat /home/caiyouchenggroup/liqibiao/YOUR_PROJECT/config.yaml'
 ```
 
-可以对 Codex 说：`$hanhai-cluster 将本地修改的代码上传到指定远程项目，保留旧版本并核对上传结果。`
+可以对 Codex 说：`$cluster-usage 将本地修改的代码上传到指定远程项目，保留旧版本并核对上传结果。`
 
 ## 4. 执行远程命令
 
@@ -124,7 +126,7 @@ ssh -o BatchMode=yes hanhai 'cd /home/caiyouchenggroup/liqibiao/YOUR_PROJECT && 
 
 普通环境查询可以直接执行。训练和其他 GPU 工作负载要使用 Slurm 分配的计算资源，具体方式见下一部分。
 
-可以对 Codex 说：`$hanhai-cluster 检查这个远程项目的 Python 环境和依赖，准备运行方式。`
+可以对 Codex 说：`$cluster-usage 检查这个远程项目的 Python 环境和依赖，准备运行方式。`
 
 ## 5. 管理 Slurm 计算任务
 
@@ -159,7 +161,7 @@ ssh -o BatchMode=yes hanhai 'scancel YOUR_JOB_ID'
 
 如果提交时连接中断、没有看到返回编号，先查询队列和日志，确认是否已经提交，再决定是否重试。
 
-可以对 Codex 说：`$hanhai-cluster 检查指定作业脚本，提交后告诉我作业编号和当前状态。`
+可以对 Codex 说：`$cluster-usage 检查指定作业脚本，提交后告诉我作业编号和当前状态。`
 
 ## 6. 下载日志和计算结果
 
@@ -194,7 +196,7 @@ bye
 
 需要保存到 Windows 磁盘时，将本地目录换成你实际的 `/mnt/c/...` 路径，并提前创建好。读取和下载文件不取消作业；运行中生成的日志或输出可能只是下载时的快照。
 
-可以对 Codex 说：`$hanhai-cluster 将指定运行的日志和结果下载到本地目录。`
+可以对 Codex 说：`$cluster-usage 将指定运行的日志和结果下载到本地目录。`
 
 ## 7. 大文件与目录续传
 
@@ -211,7 +213,7 @@ reget -R /home/caiyouchenggroup/liqibiao/YOUR_PROJECT/results/YOUR_RUN
 
 下载完成后确认文件大小；需要确认 checkpoint 等重要文件完整时，可以让 Codex 比较本地与远程校验和。
 
-可以对 Codex 说：`$hanhai-cluster 续传这个已完成的 checkpoint，下载后核对完整性。`
+可以对 Codex 说：`$cluster-usage 续传这个已完成的 checkpoint，下载后核对完整性。`
 
 ## 8. 批量下载与进度记录
 
@@ -257,7 +259,7 @@ tail -n 80 ./sync_logs/download.log
 
 `END ... rc=0` 表示本次批处理成功；非零值表示出现错误，需要查详细日志。只有 `START`、没有 `END` 时，尚不能判断已经完成。多个任务应使用不同的批处理文件和详细日志，方便区分进度。
 
-可以对 Codex 说：`$hanhai-cluster 批量下载这些结果，每个任务保留日志，并报告退出码。`
+可以对 Codex 说：`$cluster-usage 批量下载这些结果，每个任务保留日志，并报告退出码。`
 
 ## 9. 结束连接与后续交接
 
@@ -276,7 +278,7 @@ ssh -O exit hanhai
 新开 Codex 会话时，可以用这段话交接，再补充实际项目路径和当前任务：
 
 ```text
-使用 $hanhai-cluster 操作瀚海 A100 集群。
+使用 $cluster-usage 操作瀚海 A100 集群。
 本地 WSL 是 Ubuntu，Linux 用户是 lqb7。
 SSH 别名 hanhai 对应 liqibiao@211.86.151.113。
 远程主目录是 /home/caiyouchenggroup/liqibiao。
