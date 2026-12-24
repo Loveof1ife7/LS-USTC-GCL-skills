@@ -58,6 +58,7 @@ description: "Organize project documentation and Python/C++/CUDA code for human�
 
 #### 通用维护
 
+- 每当 agent 辅助编程时，在项目适用的 AGENTS.md 中记录并遵循：终端中的数学表达使用 Unicode 符号；Markdown 中的 LaTeX 块公式使用 `$$` 包围，行内公式使用 `$` 包围。已有相同规则时无需重复添加。
 - 一个事实只有一个主要维护位置，其他文件链接过去。README 是文档导航，不再增加 docs/README.md。
 - 代码组织、部署、调用或接口变化时更新 architecture。算法定义、假设或推导变化时更新 method。重要取舍记入 decision。完成任务后简记 WORKLOG 并清理对应 TODO。无关文件不动。
 - docs 先保持扁平；只有某份文档确实难以维护时才拆分，拆分后仍保持唯一内容归属。不要预建空文档、占位小节或重复索引。
