@@ -54,11 +54,12 @@ description: "Organize project documentation and Python/C++/CUDA code for human�
 | docs/method.md | 从第一性原理和基本假设出发，如何推导出当前算法？ | 问题与目标、数学定义、假设、推导过程、步骤之间的逻辑、参数含义与适用范围 | 代码介绍、源码路径、类名与函数名、调用栈、部署运维、方案演变史 |
 | docs/decision.md | 为什么做这个选择？ | 重要取舍、选择理由、替代方案、证据与局限 | 完整架构或算法的副本、普通小修记录 |
 
+辅助编程时，在适用的 AGENTS.md 中记录数学表达格式：终端使用 Unicode 符号，Markdown 的 LaTeX 块公式用 `$$` 包围、行内公式用 `$` 包围；已有相同规则时无需重复添加。
+
 ### 维护规则
 
 #### 通用维护
 
-- 每当 agent 辅助编程时，在项目适用的 AGENTS.md 中记录并遵循：终端中的数学表达使用 Unicode 符号；Markdown 中的 LaTeX 块公式使用 `$$` 包围，行内公式使用 `$` 包围。已有相同规则时无需重复添加。
 - 一个事实只有一个主要维护位置，其他文件链接过去。README 是文档导航，不再增加 docs/README.md。
 - 代码组织、部署、调用或接口变化时更新 architecture。算法定义、假设或推导变化时更新 method。重要取舍记入 decision。完成任务后简记 WORKLOG 并清理对应 TODO。无关文件不动。
 - docs 先保持扁平；只有某份文档确实难以维护时才拆分，拆分后仍保持唯一内容归属。不要预建空文档、占位小节或重复索引。
